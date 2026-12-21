@@ -1,0 +1,78 @@
+/* Treinador, selos de classificação, linhas do motor e aba de revisão. */
+
+/* selo redondo da classificação: a cor vem de --c */
+.bdg { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: 11px; line-height: 1; flex: none; text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+
+/* cartão do treinador (no topo do painel) */
+.coach { flex: none; display: flex; gap: 12px; padding: 12px 14px; background: #4a3d31; border-bottom: 1px solid rgba(0, 0, 0, .3); max-height: 44%; overflow-y: auto; }
+.coach[hidden] { display: none; }
+.cc-av { width: 38px; height: 38px; border-radius: 8px; background: var(--panel-lo); display: grid; place-items: center; flex: none; color: #e6d6bb; }
+.cc-av .bdg { width: 28px; height: 28px; font-size: 14px; }
+.cc-body { min-width: 0; flex: 1; }
+.cc-title { font-weight: 800; font-size: 14px; }
+.cc-text { margin-top: 3px; color: var(--ink); font-size: 13.5px; line-height: 1.5; }
+.cc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.coach.cc-mistake { background: #5a3a2c; }
+.coach.cc-alert { background: #5a4a2a; }
+.coach.cc-hint { background: #2f4252; }
+.coach.cc-hint .cc-av { color: #8cc7ee; }
+
+/* aba do treinador */
+.hintbar { display: flex; gap: 8px; flex-wrap: wrap; }
+.lines { background: var(--panel-lo); border-radius: 7px; padding: 10px 12px; min-height: 44px; }
+.ln-head { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); margin-bottom: 6px; }
+.ln { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; font-size: 13px; }
+.ln .ev { flex: none; min-width: 46px; text-align: center; font-weight: 800; background: rgba(255, 255, 255, .08); border-radius: 4px; padding: 2px 6px; font-variant-numeric: tabular-nums; }
+.ln .pv { color: var(--ink-dim); min-width: 0; overflow-wrap: anywhere; }
+.feed { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+.fd { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+.fd .bdg { margin-top: 2px; }
+.fd p { margin: 2px 0 0; color: var(--ink-dim); line-height: 1.45; }
+.fd span { color: var(--ink-faint); font-size: 12px; }
+.fd.cpu b { color: var(--ink-dim); }
+
+/* aba de revisão */
+.rv-intro { margin: 0; color: var(--ink-dim); line-height: 1.5; }
+.prog { height: 10px; border-radius: 5px; background: var(--panel-lo); overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--accent); transition: width .2s; }
+.prog-t { color: var(--ink-faint); font-size: 12px; margin-top: -8px; }
+.acc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acc-c { background: #f2eee5; color: #2b241c; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; }
+.acc-c.dark { background: #26211c; color: #f2eee5; }
+.acc-c span { font-size: 12px; font-weight: 700; opacity: .75; }
+.acc-c b { font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.acc-c i { font-style: normal; font-size: 11px; opacity: .65; }
+.graph { border-radius: 6px; overflow: hidden; }
+.graph svg { width: 100%; height: 84px; cursor: pointer; }
+.g-bg { fill: #26211c; } .g-area { fill: #f2eee5; } .g-mid { stroke: rgba(128, 118, 100, .8); stroke-width: 1; stroke-dasharray: 3 3; }
+.g-line { fill: none; stroke: #b8a98f; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.g-cur { stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.rv-card { background: var(--panel-lo); border-radius: 8px; padding: 12px 14px; }
+.rv-head { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.rv-head span { color: var(--ink-dim); font-weight: 700; }
+.rv-head .bdg { width: 24px; height: 24px; font-size: 12px; }
+.rv-text { margin: 8px 0; line-height: 1.5; font-size: 13.5px; }
+.rv-eval { font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.rv-eval span { margin: 0 4px; }
+.rv-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.rv-actions:empty { display: none; }
+.rv-nav { display: flex; gap: 8px; }
+.rv-nav .btn { flex: 1; }
+.cnt { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cnt th { text-align: right; color: var(--ink-faint); font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 4px 6px; }
+.cnt th:first-child { text-align: left; }
+.cnt td { padding: 5px 6px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.cnt td:first-child { text-align: left; display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink-dim); }
+.cnt tr.zero td { opacity: .35; }
+.cnt .bdg { width: 18px; height: 18px; font-size: 10px; }
+.rv-foot { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.rv-foot .seg { min-width: 150px; }
+.rv-foot .seg button { padding: 6px 8px; }
+.bdg svg { width: 62%; height: 62%; display: block; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .22)); }
+.cc-av { position: relative; width: 44px; height: 44px; border-radius: 50%; font-size: 28px; }
+.cc-face { line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.cc-av .cc-b { position: absolute; right: -5px; bottom: -4px; }
+.cc-av .cc-b .bdg { width: 20px; height: 20px; font-size: 10px; box-shadow: 0 0 0 2px #4a3d31; }
+.cc-face { animation: ccpop .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ccpop { from { transform: scale(.4) rotate(-12deg); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .cc-face { animation: none; } }

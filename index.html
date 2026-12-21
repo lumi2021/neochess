@@ -1,0 +1,207 @@
+<!doctype html><html><head>
+  <meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+  <title>Mini xadrez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/coach.css">
+  <style>:root{color-scheme:dark}html,body{height:100%}</style>
+
+  <!--app-->
+  <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+  <div class="app" id="app" data-board="laranja">
+    <nav class="rail" aria-label="Atalhos">
+      <div class="logo" id="logo" aria-hidden="true"></div>
+      <button class="rail-btn" data-act="newtab" title="Nova partida" aria-label="Nova partida"><span data-ic="plus"></span></button>
+      <button class="rail-btn" data-act="flip" title="Girar tabuleiro (F)" aria-label="Girar tabuleiro"><span data-ic="flip"></span></button>
+      <button class="rail-btn" data-act="sound" id="btnSound" title="Som" aria-label="Som" aria-pressed="true"><span data-ic="vol"></span></button>
+      <span class="grow"></span>
+      <button class="rail-btn" data-act="infotab" title="Opções" aria-label="Opções"><span data-ic="gear"></span></button>
+    </nav>
+
+    <main class="stage">
+      <section class="board-col" aria-label="Tabuleiro">
+        <div class="board-stack">
+          <div class="player" id="pTop"></div>
+          <div class="board-row">
+            <div class="eval" id="eval" aria-label="Barra de avaliação"><div class="eval-fill" id="evalFill"></div><span class="eval-label" id="evalLabel"></span></div>
+            <div class="board" id="board">
+              <div class="squares" id="squares"></div>
+              <div class="layer" id="hl"></div>
+              <div class="layer arrows" id="arrows"></div>
+              <div class="layer" id="pieces"></div>
+              <div class="layer" id="badges"></div>
+              <div class="result" id="result" hidden>
+                <div class="result-card" role="dialog" aria-labelledby="resTitle">
+                  <h2 id="resTitle"></h2>
+                  <p id="resSub"></p>
+                  <div class="result-actions">
+                    <button class="btn primary" data-act="rematch">Revanche</button>
+                    <button class="btn" data-act="openreview">Revisar partida</button>
+                    <button class="btn" data-act="newtab">Nova partida</button>
+                    <button class="btn" data-act="dismiss">Ver tabuleiro</button>
+                  </div>
+                </div>
+              </div>
+              <div class="toast" id="toast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="player" id="pBot"></div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Painel da partida">
+        <div class="coach" id="coachCard" hidden></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" data-tab="moves" aria-selected="true"><span data-ic="list"></span>Lances</button>
+          <button class="tab" role="tab" data-tab="coach" aria-selected="false"><span data-ic="coach"></span>Treinador</button>
+          <button class="tab" role="tab" data-tab="review" aria-selected="false"><span data-ic="chart"></span>Revisão</button>
+          <button class="tab" role="tab" data-tab="new" aria-selected="false"><span data-ic="plus"></span>Novo</button>
+          <button class="tab" role="tab" data-tab="info" aria-selected="false"><span data-ic="gear"></span>Opções</button>
+        </div>
+
+        <section class="pane on" id="pane-moves" role="tabpanel">
+          <div class="opening"><span data-ic="book"></span><span id="opening">Posição inicial</span></div>
+          <div class="status" id="status"></div>
+          <div class="movelist" id="movelist" tabindex="0" aria-label="Lista de lances"></div>
+          <div class="confirm" id="confirm" hidden></div>
+          <div class="nav">
+            <button class="nav-btn" data-act="first" aria-label="Primeiro lance"><span data-ic="first"></span></button>
+            <button class="nav-btn" data-act="prev" aria-label="Lance anterior"><span data-ic="prev"></span></button>
+            <button class="nav-btn" data-act="next" aria-label="Próximo lance"><span data-ic="next"></span></button>
+            <button class="nav-btn" data-act="last" aria-label="Último lance"><span data-ic="last"></span></button>
+          </div>
+          <div class="actions">
+            <button class="act" data-act="draw"><span class="half">½</span>Empate</button>
+            <button class="act" data-act="resign"><span data-ic="flag"></span>Desistir</button>
+            <button class="act" data-act="undo"><span data-ic="undo"></span>Desfazer</button>
+            <button class="act" data-act="flip"><span data-ic="flip"></span>Girar</button>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-coach" role="tabpanel">
+          <div class="form">
+            <div class="toggle ai-only"><span>Treinador</span><button class="sw" id="swCoach2" role="switch" aria-checked="true" aria-label="Treinador"></button></div>
+            <div class="toggle"><span>Análise em tempo real</span><button class="sw" id="swLive2" role="switch" aria-checked="true" aria-label="Análise em tempo real"></button></div>
+            <div id="coachSettings">
+              <div class="field">
+                <span class="lbl">Oferecer “tentar de novo” a partir de</span>
+                <div class="seg" data-key="coachLevel">
+                  <button data-v="inaccuracy">Imprecisão</button><button data-v="mistake">Erro</button><button data-v="blunder">Erro grave</button>
+                </div>
+              </div>
+              <div class="toggle"><span>Mostrar ameaças no tabuleiro</span><button class="sw" id="swThreats" role="switch" aria-checked="true" aria-label="Mostrar ameaças"></button></div>
+            </div>
+            <div class="hintbar" id="hintBar">
+              <button class="btn sm" data-act="hint"><span data-ic="bulb"></span>Dica (H)</button>
+              <button class="btn sm" data-act="showbest"><span data-ic="target"></span>Melhor lance</button>
+            </div>
+            <div class="lines" id="lines"></div>
+            <div class="field"><span class="lbl">Comentários</span><div class="feed" id="feed"></div></div>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-review" role="tabpanel">
+          <div class="form" id="reviewBody"></div>
+        </section>
+
+        <section class="pane" id="pane-new" role="tabpanel">
+          <div class="form">
+            <div class="field">
+              <span class="lbl">Modo</span>
+              <div class="seg" data-key="mode">
+                <button data-v="ai">Contra o computador</button>
+                <button data-v="pvp">Dois jogadores</button>
+              </div>
+            </div>
+            <div class="field" id="fColor">
+              <span class="lbl">Jogar com</span>
+              <div class="seg" data-key="color">
+                <button data-v="white">Brancas</button>
+                <button data-v="random">Aleatório</button>
+                <button data-v="black">Pretas</button>
+              </div>
+            </div>
+            <div class="field" id="fLevel">
+              <span class="lbl">Nível do computador</span>
+              <div class="seg" data-key="level">
+                <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button>
+              </div>
+              <div class="lvl-hint" id="lvlHint"></div>
+            </div>
+            <div class="field">
+              <span class="lbl">Controle de tempo</span>
+              <div class="chips" data-key="tc" id="tcChips"></div>
+            </div>
+            <button class="btn primary" data-act="start">Jogar</button>
+            <p class="note ai-only">O treinador e a análise em tempo real são ajustados na aba Treinador.</p>
+          </div>
+        </section>
+
+        <section class="pane" id="pane-info" role="tabpanel">
+          <div class="form">
+            <div class="field">
+              <span class="lbl">Tabuleiro</span>
+              <div class="swatches" data-key="board">
+                <button class="swatch" data-v="laranja" aria-label="Laranja" style="--c1:#fbe5ac;--c2:#d8901f"><i></i><i></i><i></i><i></i></button>
+                <button class="swatch" data-v="verde" aria-label="Verde" style="--c1:#eeeed2;--c2:#769656"><i></i><i></i><i></i><i></i></button>
+                <button class="swatch" data-v="azul" aria-label="Azul" style="--c1:#dee3e6;--c2:#8ca2ad"><i></i><i></i><i></i><i></i></button>
+              </div>
+            </div>
+            <div class="toggle"><span>Som dos lances</span><button class="sw" id="swSound" role="switch" aria-checked="true" aria-label="Som dos lances"></button></div>
+            <div class="toggle"><span>Análise em tempo real</span><button class="sw" id="swEval" role="switch" aria-checked="true" aria-label="Análise em tempo real"></button></div>
+            <div class="toggle ai-only"><span>Treinador</span><button class="sw" id="swCoach" role="switch" aria-checked="true" aria-label="Treinador"></button></div>
+            <div class="field">
+              <label for="fenOut">FEN da posição</label>
+              <div class="inrow"><input type="text" id="fenOut" readonly><button class="btn sm" data-act="copyfen" aria-label="Copiar FEN"><span data-ic="copy"></span></button></div>
+            </div>
+            <div class="field">
+              <label for="pgnOut">PGN</label>
+              <textarea id="pgnOut" readonly></textarea>
+              <div style="margin-top:6px"><button class="btn sm" data-act="copypgn">Copiar PGN</button></div>
+            </div>
+            <div class="field">
+              <label for="fenIn">Carregar posição (FEN)</label>
+              <div class="inrow"><input type="text" id="fenIn" placeholder="Cole um FEN aqui"><button class="btn sm" data-act="loadfen">Carregar</button></div>
+              <div class="err" id="fenErr" role="alert"></div>
+            </div>
+            <p class="note">Atalhos: setas do teclado navegam pelos lances, F gira o tabuleiro, H pede uma dica. Arraste as peças ou clique na peça e depois na casa de destino.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <!--/app-->
+
+  <script data-engine src="js/engine/constants.js"></script>
+  <script data-engine src="js/engine/zobrist.js"></script>
+  <script data-engine src="js/engine/position.js"></script>
+  <script data-engine src="js/engine/evaluate.js"></script>
+  <script data-engine src="js/engine/search.js"></script>
+  <script data-engine src="js/engine/book.js"></script>
+  <script data-engine src="js/engine/explain.js"></script>
+  <script data-engine src="js/engine/judge.js"></script>
+  <script data-engine src="js/engine/tasks.js"></script>
+  <!-- interface -->
+  <script src="js/app/state.js"></script>
+  <script src="js/app/icons.js"></script>
+  <script src="js/app/cls.js"></script>
+  <script src="js/app/sound.js"></script>
+  <script src="js/app/engine-client.js"></script>
+  <script src="js/app/board.js"></script>
+  <script src="js/app/live.js"></script>
+  <script src="js/app/coach-text.js"></script>
+  <script src="js/app/coach.js"></script>
+  <script src="js/app/review.js"></script>
+  <script src="js/app/game.js"></script>
+  <script src="js/app/ui.js"></script>
+  <script src="js/app/main.js"></script>
+
+</body>
+</html>
