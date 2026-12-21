@@ -1,0 +1,62 @@
+/* Tipos da parte da engine (JavaScript) usada pela interface. */
+declare namespace ChessNS {
+  interface Position {
+    board: Int8Array;
+    turn: number;
+    full: number;
+    sp: number;
+    king: number[];
+    key(): number;
+    make(m: number): void;
+    unmake(): void;
+    san(m: number): string;
+    legalMoves(): number[];
+    inCheck(): boolean;
+    toFen(): string;
+    status(): Status;
+  }
+  interface Status { over: boolean; type: string; winner: number }
+  interface MoveFacts {
+    move: number; from: number; to: number; piece: number; capture: number; promo: number;
+    castle: boolean; san: string; check: boolean; mate: boolean; gain: number;
+  }
+  interface Capture { move: number; from: number; to: number; attacker: number; victim: number; gain: number }
+  interface Line { move: number; score: number; depth: number }
+  interface Info { id: number; type: 'info'; depth: number; score: number; pv: number[]; nodes: number; time: number }
+  interface Result {
+    id: number; type: 'result'; error?: string;
+    move?: number; best?: number; score: number; depth: number; pv?: number[]; second?: Line | null; book?: boolean;
+  }
+  type Task =
+    | { id?: number; type: 'play'; startFen: string; moves: number[]; level: number }
+    | { id?: number; type: 'analyze'; startFen: string; moves: number[]; depth: number; timeMs: number; second?: boolean; secondTimeMs?: number };
+  interface ClassifyInput {
+    beforeScore: number; afterScore: number; playedMove: number; bestMove: number; legalCount: number; inBook: boolean;
+    secondScore: number | null; sacrifice: number; prevOppLoss: number; isRecapture: boolean;
+  }
+  interface Verdict { cls: string; loss: number; winBefore: number; winAfter: number; accuracy: number }
+}
+
+declare const Chess: {
+  P: number; N: number; B: number; R: number; Q: number; K: number;
+  CAP: number; EP: number; CASTLE: number; MATE: number;
+  START_FEN: string;
+  VALUE: number[];
+  sqName(s: number): string;
+  Position: { fromFen(fen: string): ChessNS.Position };
+  Book: { name(sans: string[]): string | null; isBook(sans: string[]): boolean };
+  Explain: {
+    threatsAgainst(pos: ChessNS.Position, color: number): ChessNS.Capture[];
+    moveFacts(pos: ChessNS.Position, m: number): ChessNS.MoveFacts;
+    sacrifice(pos: ChessNS.Position, m: number): number;
+    hangingAfter(pos: ChessNS.Position, m: number): ChessNS.Capture[];
+  };
+  Judge: {
+    winPct(score: number | null): number;
+    mateIn(score: number): number;
+    fmt(whiteScore: number | null): string;
+    isMate(score: number): boolean;
+    classify(inp: ChessNS.ClassifyInput): ChessNS.Verdict;
+  };
+  runTask(task: ChessNS.Task, emit: (info: ChessNS.Info) => void): ChessNS.Result;
+};
