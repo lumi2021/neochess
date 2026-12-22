@@ -1,5 +1,5 @@
 /* Fluxo da partida: lances, computador, relógio, fim de jogo, desfazer, navegação e novas partidas. */
-import { animate, board, clearSelection, flip, resetBoard, setController, show, toast } from './board-model';
+import { animate, board, clearPieces, clearSelection, flip, resetBoard, setController, show, toast } from './board-model';
 import * as coach from './coach';
 import { cfg, REASON, setCfg, TCS } from './config';
 import { createWorker, type EngineWorker } from './engine-client';
@@ -158,7 +158,7 @@ export function startGame(fen?: string): string {
   S.flipped = S.mode === 'ai' && S.human === 1;
   S.clocks = [S.tc.base * 1000, S.tc.base * 1000]; S.lastTick = performance.now();
   S.views.push(makeView(0));
-  resetBoard(); setController(gameController);
+  clearPieces(); resetBoard(); setController(gameController);
   S.result = null; S.tab = 'moves';
   coach.welcome();
   refresh(); sfx('start');

@@ -1,0 +1,479 @@
+{
+  "e4": {
+    "name": "Abertura do Peão do Rei",
+    "variants": {
+      "e5": {
+        "name": "Jogo Aberto",
+        "variants": {
+          "Nf3": {
+            "name": "Abertura do Cavalo do Rei",
+            "variants": {
+              "Nc6": {
+                "name": "Cavalo do Rei: Variante Normal",
+                "variants": {
+                  "Bc4": {
+                    "name": "Abertura Italiana",
+                    "variants": {
+                      "Bc5": {
+                        "name": "Giuoco Piano",
+                        "variants": {
+                          "b4": {
+                            "name": "Gambito Evans",
+                            "variants": {
+                              "Bxb4 c3 Ba5 d4": { "name": "*" }
+                            }
+                          },
+                          "Bxf7+": { "name": "Gambito Jerome", "theory": false },
+                          "c3 Nf6 d4 exd4 cxd4 Bb4+": { "name": "*: Variante Møller" },
+                          "c3 Nf6 d3 d6 O-O O-O": { "name": "Giuoco Pianissimo" }
+                        }
+                      },
+                      "Nf6": {
+                        "name": "Defesa dos Dois Cavalos",
+                        "variants": {
+                          "d3": { "name": "Italiana: Giuoco Pianissimo" },
+                          "Ng5 Bc5": { "name": "Dois Cavalos: Contra-ataque Traxler" },
+                          "Ng5 d5 exd5 Nxd5": {
+                            "name": "Dois Cavalos: Ataque Ng5",
+                            "variants": {
+                              "Nxf7": { "name": "Dois Cavalos: Ataque Fegatello (Fígado Frito)" }
+                            }
+                          }
+                        }
+                      },
+                      "Nd4": { "name": "Gambito Blackburne Shilling" },
+                      "f5": { "name": "Italiana: Gambito Rousseau" },
+                      "Be7": { "name": "Defesa Húngara" }
+                    }
+                  },
+                  "Bb5": {
+                    "name": "Abertura Espanhola (Ruy Lopez)",
+                    "variants": {
+                      "a6": {
+                        "name": "Ruy Lopez: Defesa Morphy",
+                        "variants": {
+                          "Bxc6 dxc6": { "name": "Ruy Lopez: Variante da Troca" },
+                          "Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5": { "name": "Ruy Lopez: Ataque Marshall" },
+                          "Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3": { "name": "Ruy Lopez: Variante Fechada" }
+                        }
+                      },
+                      "f5": { "name": "Ruy Lopez: Gambito Schliemann" },
+                      "Nd4": { "name": "Ruy Lopez: Defesa Bird" },
+                      "Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5": { "name": "Ruy Lopez: Defesa Berlim" }
+                    }
+                  },
+                  "d4": {
+                    "name": "Abertura Escocesa",
+                    "variants": {
+                      "exd4 Nxd4": {
+                        "name": "Escocesa",
+                        "variants": {
+                          "Nf6": { "name": "*: Variante Schmidt" },
+                          "Bc5": { "name": "*: Variante Clássica" },
+                          "Qh4": { "name": "*: Gambito Steinitz" }
+                        }
+                      },
+                      "exd4 Bc4": { "name": "Gambito Escocês" }
+                    }
+                  },
+                  "Nc3": {
+                    "name": "Abertura dos Três Cavalos",
+                    "variants": {
+                      "Nf6": {
+                        "name": "Abertura dos Quatro Cavalos",
+                        "variants": {
+                          "Nxe5": {
+                            "name": "*: Gambito Halloween",
+                            "variants": {
+                              "Nxe5 d4": { "name": "Gambito Halloween" }
+                            }
+                          },
+                          "Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7": { "name": "Quatro Cavalos: Variante Espanhola" }
+                        }
+                      }
+                    }
+                  },
+                  "c3": { "name": "Abertura Ponziani" },
+                  "g3": { "name": "Abertura Konstantinopolsky" }
+                }
+              },
+              "Nf6": {
+                "name": "Defesa Petrov (Russa)",
+                "variants": {
+                  "Nxe5 Nc6": { "name": "Gambito Stafford" },
+                  "Nxe5 d6 Nxf7": { "name": "Gambito Cochrane" },
+                  "Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6": { "name": "Defesa Petrov: Linha Principal" }
+                }
+              },
+              "d6": {
+                "name": "Defesa Philidor",
+                "variants": {
+                  "d4 Nf6 Nc3 Nbd7 Bc4 Be7": { "name": "Philidor: Variante Hanham" }
+                }
+              },
+              "d5": { "name": "Gambito do Elefante" },
+              "f5": { "name": "Gambito Letão" }
+            }
+          },
+          "f4": {
+            "name": "Gambito do Rei",
+            "variants": {
+              "Bc5": { "name": "*: Defesa Clássica" },
+              "exf4 Nf3": {
+                "name": "* Aceito",
+                "variants": {
+                  "g5 h4": { "name": "Gambito do Rei: Gambito Kieseritzky" },
+                  "g5 Bc4": {
+                    "name": "Gambito do Rei: Gambito Muzio",
+                    "variants": {
+                      "g4 O-O": { "name": "*" }
+                    }
+                  }
+                }
+              },
+              "exf4 Bc4": { "name": "*: Gambito do Bispo" }
+            }
+          },
+          "Nc3": {
+            "name": "Abertura Vienense",
+            "variants": {
+              "Nc6 Bc4": { "name": "Vienense: Variante Clássica" },
+              "Nf6 Bc4": {
+                "name": "Vienense: Variante Mieses",
+                "variants": {
+                  "Nxe4": { "name": "Vienense: Variante Frankenstein-Drácula" }
+                }
+              },
+              "Nf6 f4": { "name": "Vienense: Gambito Vienense" }
+            }
+          },
+          "Bc4": {
+            "name": "Abertura do Bispo",
+            "variants": {
+              "Nc6 Qh5 Nf6 Qxf7#": { "name": "Mate do Pastor", "theory": false }
+            }
+          },
+          "d3": { "name": "Abertura Leonardis" },
+          "Ke2": {
+            "name": "Bongcloud",
+            "theory": false,
+            "variants": {
+              "Ke7": { "name": "* Duplo" }
+            }
+          },
+          "Qh5": { "name": "Ataque Wayward Queen", "theory": false },
+          "Bb5": { "name": "Abertura Portuguesa" },
+          "d4 exd4": {
+            "name": "Abertura do Centro",
+            "variants": {
+              "c3": { "name": "Gambito Dinamarquês" },
+              "Nf3": { "name": "Gambito Escocês: Variante Napoleão" }
+            }
+          }
+        }
+      },
+      "c5": {
+        "name": "Defesa Siciliana",
+        "variants": {
+          "Nf3": {
+            "name": "Siciliana: 2.Cf3",
+            "variants": {
+              "g6": { "name": "Siciliana: Dragão Hiperacelerado" },
+              "a6": { "name": "Siciliana: Defesa O’Kelly" },
+              "Nc6 Bb5": { "name": "Siciliana: Ataque Rossolimo" },
+              "d6 Bb5+": { "name": "Siciliana: Variante Moscou" },
+              "e6 d4 cxd4 Nxd4 Nc6": {
+                "name": "Siciliana Taimanov",
+                "variants": {
+                  "Nc3 Qc7": { "name": "*: Variante Principal" }
+                }
+              },
+              "e6 d4 cxd4 Nxd4 a6": { "name": "Siciliana Kan" },
+              "Nc6 d4 cxd4 Nxd4 g6": { "name": "Siciliana: Dragão Acelerado" },
+              "Nc6 d4 cxd4 Nxd4 e5": { "name": "Siciliana: Variante Kalashnikov" },
+              "d6 d4 cxd4 Nxd4 Nf6 Nc3 a6": { "name": "Siciliana Najdorf" },
+              "d6 d4 cxd4 Nxd4 Nf6 Nc3 g6": { "name": "Siciliana Dragão" },
+              "d6 d4 cxd4 Nxd4 Nf6 Nc3 e6": { "name": "Siciliana Scheveningen" },
+              "Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5": { "name": "Siciliana Sveshnikov" },
+              "Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6": { "name": "Siciliana: Quatro Cavalos" },
+              "d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6": { "name": "Siciliana: Defesa Clássica" }
+            }
+          },
+          "c3": { "name": "Siciliana Alapin" },
+          "Nc3": {
+            "name": "Siciliana Fechada",
+            "variants": {
+              "Nc6 g3": { "name": "*: Variante Clássica" },
+              "d6 f4": { "name": "*: Ataque Grand Prix" }
+            }
+          },
+          "f4": { "name": "Siciliana: Ataque Grand Prix" },
+          "Bc4": { "name": "Siciliana: Ataque Bowdler" },
+          "d4 cxd4 c3": { "name": "Gambito Smith-Morra" }
+        }
+      },
+      "e6": {
+        "name": "Defesa Francesa",
+        "variants": {
+          "d4 d5": {
+            "name": "*: Linha Principal",
+            "variants": {
+              "e5": { "name": "Defesa Francesa: Variante do Avanço" },
+              "Nd2": {
+                "name": "Defesa Francesa Tarrasch",
+                "variants": {
+                  "Nf6 e5": { "name": "*: Variante do Avanço" }
+                }
+              },
+              "Nc3 Bb4": {
+                "name": "Defesa Francesa Winawer",
+                "variants": {
+                  "e5": { "name": "*: Variante do Avanço" }
+                }
+              },
+              "Nc3 Nf6": { "name": "Defesa Francesa Clássica" },
+              "exd5 exd5": {
+                "name": "Defesa Francesa: Variante da Troca",
+                "variants": {
+                  "c4": { "name": "* com c4" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "c6": {
+        "name": "Defesa Caro-Kann",
+        "variants": {
+          "Bc4": { "name": "*: Ataque Hillbilly" },
+          "d4 d5": {
+            "name": "*: Linha Principal",
+            "variants": {
+              "e5 Bf5": { "name": "Defesa Caro-Kann: Variante do Avanço" },
+              "exd5 cxd5": {
+                "name": "Defesa Caro-Kann: Variante da Troca",
+                "variants": {
+                  "c4": { "name": "Defesa Caro-Kann: Ataque Panov-Botvinnik" }
+                }
+              },
+              "Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6": {
+                "name": "Defesa Caro-Kann Clássica",
+                "variants": {
+                  "h4": { "name": "Defesa Caro-Kann: Ataque Clássico" }
+                }
+              },
+              "Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7": { "name": "Defesa Caro-Kann: Gambito Alien" },
+              "Nd2 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7": { "name": "Defesa Caro-Kann: Gambito Alien (Variante Nd2)" }
+            }
+          }
+        }
+      },
+      "d5": {
+        "name": "Defesa Escandinava",
+        "variants": {
+          "Nf3": {
+            "name": "Gambito Tennison",
+            "variants": {
+              "dxe4 Ng5 Nf6 d3 exd3 Bxd3 h6 Nxf7 Kxf7 Bg6+ Kxg6 Qxd8": { "name": "Abertura do Míssil Balístico Intercontinental" }
+            }
+          },
+          "exd5 Nf6": {
+            "name": "* Moderna",
+            "variants": {
+              "c4": { "name": "Defesa Escandinava: Gambito Icelandic" }
+            }
+          },
+          "exd5 Qxd5 Nc3 Qa5": {
+            "name": "*: Linha Principal",
+            "variants": {
+              "d4": { "name": "Defesa Escandinava: Variante Moderna" }
+            }
+          }
+        }
+      },
+      "Nf6": {
+        "name": "Defesa Alekhine",
+        "variants": {
+          "e5 Nd5 d4 d6": { "name": "*: Linha Principal" },
+          "e5 Nd5 c4 Nb6 d4": { "name": "*: Ataque dos Quatro Peões" }
+        }
+      },
+      "d6": {
+        "name": "Defesa Pirc",
+        "variants": {
+          "d4 Nf6 Nc3 g6": {
+            "name": "*: Linha Principal",
+            "variants": {
+              "f4": { "name": "Defesa Pirc: Ataque Austríaco" },
+              "Be3": { "name": "Defesa Pirc: Sistema 150" }
+            }
+          }
+        }
+      },
+      "g6": {
+        "name": "Defesa Moderna",
+        "variants": {
+          "d4 Bg7 Nc3 d6": { "name": "*: Variante Clássica" }
+        }
+      },
+      "b6": { "name": "Defesa Owen" },
+      "f6": { "name": "Defesa Barnes" },
+      "Nc6": { "name": "Defesa Nimzowitsch" }
+    }
+  },
+  "d4": {
+    "name": "Abertura do Peão da Dama",
+    "variants": {
+      "d5": {
+        "name": "Jogo do Peão da Dama",
+        "variants": {
+          "c4": {
+            "name": "Gambito da Dama",
+            "variants": {
+              "e6": {
+                "name": "* Recusado",
+                "variants": {
+                  "Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7": { "name": "*: Ortodoxa" }
+                }
+              },
+              "dxc4": { "name": "* Aceito" },
+              "c6": {
+                "name": "Defesa Eslava",
+                "variants": {
+                  "Nf3 Nf6 Nc3 e6": { "name": "Defesa Semi-Eslava" }
+                }
+              },
+              "e5": {
+                "name": "Contragambito Albin",
+                "variants": {
+                  "dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2 fxg1=N+": { "name": "*: Armadilha de Lasker" }
+                }
+              }
+            }
+          },
+          "Nf3": { "name": "*: 2.Cf3" },
+          "Bf4": { "name": "Sistema Londres" },
+          "e4": {
+            "name": "Gambito Blackmar-Diemer",
+            "variants": {
+              "dxe4 Nc3 Nf6 f3": { "name": "*: Linha Principal" }
+            }
+          }
+        }
+      },
+      "Nf6": {
+        "name": "Defesa Índia",
+        "variants": {
+          "Bf4": { "name": "Sistema Londres" },
+          "Bg5": { "name": "Ataque Trompowsky" },
+          "c4 g6": {
+            "name": "* do Rei",
+            "variants": {
+              "Nc3 d5": { "name": "Defesa Grünfeld" },
+              "Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5": { "name": "Índia do Rei: Variante Clássica" }
+            }
+          },
+          "Nf3 g6": { "name": "Índia do Rei: 2.Cf3" },
+          "c4 e5": { "name": "Gambito Budapeste" },
+          "Nf3 e6 Bf4": { "name": "Sistema Londres" },
+          "c4 e6 g3": { "name": "Abertura Catalã" },
+          "c4 c5 d5": {
+            "name": "Defesa Benoni",
+            "variants": {
+              "b5": { "name": "Gambito Benko" }
+            }
+          },
+          "Nc3 d5 Bf4": { "name": "Sistema Jobava Londres" },
+          "c4 e6 Nc3 Bb4": { "name": "Defesa Nimzo-Índia" },
+          "c4 e6 Nf3 b6": { "name": "* da Dama" }
+        }
+      },
+      "f5": { "name": "Defesa Holandesa" },
+      "e6": { "name": "Defesa Francesa (Peão da Dama)" },
+      "d6": { "name": "Defesa Antiindiana" },
+      "e5": {
+        "name": "Gambito Englund",
+        "variants": {
+          "dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+": { "name": "*: Armadilha" }
+        }
+      }
+    }
+  },
+  "c4": {
+    "name": "Abertura Inglesa",
+    "variants": {
+      "e5": {
+        "name": "Inglesa: Siciliana Invertida",
+        "variants": {
+          "Nc3 Nf6 Nf3 Nc6 g3": { "name": "Inglesa: Quatro Cavalos" },
+          "Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2": { "name": "Inglesa: Dragão Invertido" }
+        }
+      },
+      "c5": {
+        "name": "Inglesa Simétrica",
+        "variants": {
+          "Nc3 Nc6 g3 g6 Bg2 Bg7": { "name": "*: Variante Duplo Fianqueto" }
+        }
+      },
+      "Nf6": { "name": "Inglesa: Defesa Anglo-Índia" },
+      "f5": { "name": "Inglesa: Defesa Holandesa" },
+      "g6": { "name": "Inglesa: Defesa Moderna" },
+      "e6 Nf3 d5 g3 Nf6 Bg2": { "name": "Inglesa: Neo-Catalã" }
+    }
+  },
+  "Nf3": {
+    "name": "Abertura Réti",
+    "variants": {
+      "d5": {
+        "name": "Réti: Linha Principal",
+        "variants": {
+          "c4": {
+            "name": "Réti: Gambito da Dama Invertido",
+            "variants": {
+              "d4": { "name": "Réti: Avanço d4" }
+            }
+          },
+          "g3": { "name": "Réti: Ataque Índia do Rei (g3)" }
+        }
+      },
+      "c5": { "name": "Réti: Variante Siciliana" },
+      "Nf6 g3": { "name": "Réti: Ataque Índia do Rei" }
+    }
+  },
+  "b3": {
+    "name": "Abertura Larsen",
+    "variants": {
+      "e5 Bb2 Nc6 e3": { "name": "*: Linha Principal" }
+    }
+  },
+  "f4": {
+    "name": "Abertura Bird",
+    "variants": {
+      "e5": { "name": "Gambito From" },
+      "d5 Nf3 Nf6 e3": { "name": "*: Linha Principal" }
+    }
+  },
+  "g3": { "name": "Abertura Benko" },
+  "b4": { "name": "Abertura Polonesa" },
+  "e3": {
+    "name": "Abertura Van't Kruijs",
+    "variants": {
+      "e5 d3 d5 Ne2 Nc6 Nd2 Nf6 Ng3": { "name": "Abertura da Vaca", "theory": false }
+    }
+  },
+  "Nc3": { "name": "Abertura Dunst" },
+  "g4": { "name": "Abertura Grob" },
+  "a3": { "name": "Abertura Anderssen" },
+  "h3": { "name": "Abertura Clemenz" },
+  "Nh3": { "name": "Abertura Amar" },
+  "Na3": { "name": "Abertura Durkin" },
+  "f3": {
+    "name": "Abertura Barnes",
+    "variants": {
+      "e5 Kf2": { "name": "Abertura Hammerschlag", "theory": false },
+      "e5 g4 Qh4#": { "name": "Mate do Louco", "theory": false }
+    }
+  },
+  "h4": { "name": "Abertura Desprez" },
+  "a4 e5 h4": { "name": "Abertura do Caranguejo", "theory": false }
+}

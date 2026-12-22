@@ -28,9 +28,11 @@
 .ar.threat { fill: rgba(224, 87, 77, .82); }
 
 /* peças */
-.piece { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; transition: transform .17s ease-out; will-change: transform; }
+.piece { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; transition: transform .2s ease-out; will-change: transform; }
 .piece svg { width: 100%; height: 100%; padding: 3%; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
 .piece.gone { opacity: 0; transition: opacity .18s; }
+.piece.appear svg { animation: piece-in .2s ease-out; }
+@keyframes piece-in { from { opacity: 0; } }
 .piece.drag { z-index: 6; transition: none; }
 .board.dragging { cursor: grabbing; }
 .pc.w { --pf: #fbfaf5; --ps: #38332c; --pd: #38332c; }
@@ -60,4 +62,4 @@
 .toast { position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 8px); z-index: 10; max-width: 90%; background: rgba(20, 14, 8, .92); padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; text-align: center; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-@media (prefers-reduced-motion: reduce) { .piece, .toast { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .piece, .toast { transition: none; } .piece.appear svg { animation: none; } }

@@ -213,7 +213,7 @@ export function Board() {
       <Highlights />
       <div className="layer" ref={piecesRef}>
         {board.pieces.map((p) => (
-          <div key={p.id} className={'piece' + (p.gone ? ' gone' : '')} data-sq={p.gone ? undefined : p.sq} style={{ transform: transformOf(p.sq) }}>
+          <div key={p.id} className={'piece' + (p.gone ? ' gone' : '') + (p.appear ? ' appear' : '')} data-sq={p.gone ? undefined : p.sq} style={{ transform: transformOf(p.sq) }}>
             <Piece code={p.code} />
           </div>
         ))}
