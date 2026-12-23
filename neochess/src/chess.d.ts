@@ -34,6 +34,10 @@ declare namespace ChessNS {
     beforeScore: number; afterScore: number; playedMove: number; bestMove: number; legalCount: number; inBook: boolean;
     secondScore: number | null; sacrifice: number; prevOppLoss: number; isRecapture: boolean;
   }
+  interface Problem {
+    kind: 'mated' | 'missedMate' | 'material' | 'missedMaterial' | 'draw' | 'position';
+    lost?: number; line?: string[]; mateIn?: number; reason?: string | null;
+  }
   interface Verdict { cls: string; loss: number; winBefore: number; winAfter: number; accuracy: number }
 }
 
@@ -57,6 +61,13 @@ declare const Chess: {
     fmt(whiteScore: number | null): string;
     isMate(score: number): boolean;
     classify(inp: ChessNS.ClassifyInput): ChessNS.Verdict;
+  };
+  Report: { phases(startFen: string, moves: number[], bookPlies: number): { middle: number | null; end: number | null } };
+  Coach: {
+    problem(inp: {
+      pos: ChessNS.Position; move: number; bestMove: number; bestPv: number[]; replyPv: number[];
+      beforeScore: number; afterScore: number; style: string;
+    }): ChessNS.Problem | null;
   };
   runTask(task: ChessNS.Task, emit: (info: ChessNS.Info) => void): ChessNS.Result;
 };

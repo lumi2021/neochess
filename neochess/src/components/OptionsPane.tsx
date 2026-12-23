@@ -17,7 +17,7 @@ const BOARDS: { value: Config['board']; label: string; c1: string; c2: string }[
 
 function pgn() {
   const d = new Date(), pad = (x: number) => String(x).padStart(2, '0');
-  const name = (c: number, pvp: string) => (S.mode === 'ai' ? (S.human === c ? 'Você' : 'Computador (nível ' + S.level + ')') : pvp);
+  const name = (c: number, pvp: string) => (S.mode === 'ai' ? (S.human === c ? 'Você' : 'Computador (nível ' + S.level + ')') : S.names?.[c].replace(/["\\]/g, '') || pvp);
   const result = S.over ? S.over.result : '*';
   let head = `[Event "Partida casual"]\n[Site "Mini xadrez"]\n[Date "${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}"]\n` +
     `[White "${name(0, 'Brancas')}"]\n[Black "${name(1, 'Pretas')}"]\n[Result "${result}"]\n`;

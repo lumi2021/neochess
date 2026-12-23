@@ -27,7 +27,8 @@ export function Player({ position }: { position: 'top' | 'bottom' }) {
   if (S.mode === 'ai') {
     if (c === S.human) { name = 'Você'; sub = c === 0 ? 'Brancas' : 'Pretas'; }
     else { name = 'Computador'; sub = 'Nível ' + S.level + ' · ' + LEVEL_NAMES[S.level] + (S.thinking ? ' · pensando…' : ''); icon = 'bot'; }
-  } else { name = c === 0 ? 'Brancas' : 'Pretas'; sub = 'Jogador ' + (c + 1); }
+  } else if (S.names) { name = S.names[c]; sub = c === 0 ? 'Brancas' : 'Pretas'; }
+  else { name = c === 0 ? 'Brancas' : 'Pretas'; sub = 'Jogador ' + (c + 1); }
 
   const captured: number[] = [];
   for (let t = Chess.Q; t >= Chess.P; t--) {

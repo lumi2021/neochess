@@ -11,6 +11,7 @@ export const S = {
   plies: [] as Ply[],
   views: [] as View[],          // uma por posição
   view: 0,                      // posição exibida (0 = inicial)
+  names: null as null | [string, string],   // nomes vindos de um PGN
   mode: 'ai' as 'ai' | 'pvp', human: 0, level: 3, tc: TCS[0],
   clocks: [0, 0], lastTick: 0,
   over: null as null | { winner: number; kind: string; result: string },

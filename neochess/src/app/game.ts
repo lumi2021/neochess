@@ -4,7 +4,8 @@ import * as coach from './coach';
 import { cfg, REASON, setCfg, TCS } from './config';
 import { createWorker, type EngineWorker } from './engine-client';
 import { focus, judge, liveEnabled, stopLive } from './live';
-import { cancelReview, drawRetry } from './review';
+import { parsePgn, type PgnGame } from './pgn';
+import { cancelReview, drawRetry, startReview } from './review';
 import { sfx } from './sound';
 import { idleReview, S } from './state';
 import { clockStore, emit } from './store';
@@ -34,7 +35,7 @@ export function refreshBoard() {
   if (S.retry) { drawRetry(); return; }
   const v = S.views[S.view]; if (!v) return;
   const c = S.cls[S.view];
-  const badge = S.view > 0 && c && c.cls !== 'forced' && liveEnabled() ? { sq: v.to, cls: c.cls } : null;
+  const badge = S.view > 0 && c && c.cls !== 'forced' && liveEnabled() && coach.badgeVisible(S.view) ? { sq: v.to, cls: c.cls } : null;
   show({ ...v, badge, arrows: coach.arrows(), marks: coach.marks() });
 }
 export function refresh() { refreshBoard(); emit(); }
@@ -43,6 +44,7 @@ function commitMove(m: number, byEngine: boolean) {
   const pos = S.pos, us = pos.turn, to = (m >> 6) & 63, fl = m >> 16;
   const cap = (fl & Chess.EP) ? Chess.P | ((us ^ 1) << 3) : pos.board[to];
   const san = pos.san(m);
+  replayId++; board.anim = 0;
   animate(m, us);
   pos.make(m); cache = null;
   const ply: Ply = { m, san, color: us, cap };
@@ -143,7 +145,7 @@ function finish(winner: number, kind: string) {
 }
 
 /* ---------- ações da interface ---------- */
-export function startGame(fen?: string): string {
+export function startGame(fen?: string, analysis = false): string {
   let pos: ChessNS.Position;
   try { pos = Chess.Position.fromFen(fen || Chess.START_FEN); } catch (e) { return (e as Error).message; }
   cancelEngine(); cancelReview(); coach.cancelPrompt();
@@ -153,7 +155,8 @@ export function startGame(fen?: string): string {
   S.an = []; S.cls = []; S.feed = []; S.card = null; S.retry = null; S.awaiting = false; S.confirm = null;
   S.hint = { level: 0, k: -1 }; S.arrowsExtra = []; S.hintMark = null;
   S.review = idleReview();
-  S.mode = cfg.mode; S.level = +cfg.level; S.tc = TCS[cfg.tc] || TCS[0];
+  S.names = null;
+  S.mode = analysis ? 'pvp' : cfg.mode; S.level = +cfg.level; S.tc = analysis ? TCS[0] : TCS[cfg.tc] || TCS[0];
   S.human = cfg.color === 'random' ? (Math.random() < .5 ? 0 : 1) : cfg.color === 'black' ? 1 : 0;
   S.flipped = S.mode === 'ai' && S.human === 1;
   S.clocks = [S.tc.base * 1000, S.tc.base * 1000]; S.lastTick = performance.now();
@@ -166,6 +169,32 @@ export function startGame(fen?: string): string {
   if (st.over) { finishFromStatus(st); return ''; }
   if (liveEnabled()) focus(0);
   if (S.mode === 'ai' && pos.turn !== S.human) requestEngine();
+  return '';
+}
+
+/* carrega uma partida de um PGN e já começa a revisão. Devolve a mensagem de erro, ou '' */
+export function loadPgn(text: string): string {
+  let game: PgnGame;
+  try { game = parsePgn(text); } catch (e) { return (e as Error).message; }
+  const err = startGame(game.fen, true);
+  if (err) return err;
+  S.names = game.names;
+  for (const m of game.moves) {
+    const us = S.pos.turn, to = (m >> 6) & 63;
+    const cap = ((m >> 16) & Chess.EP) ? Chess.P | ((us ^ 1) << 3) : S.pos.board[to];
+    const san = S.pos.san(m);
+    S.pos.make(m);
+    S.plies.push({ m, san, color: us, cap }); S.views.push(makeView(m));
+  }
+  cache = null; S.view = S.plies.length;
+  const st = S.pos.status();
+  const winner = st.over ? (st.type === 'checkmate' ? st.winner : -1) : game.result === '1-0' ? 0 : game.result === '0-1' ? 1 : -1;
+  if (st.over || game.result !== '*') {
+    S.over = { winner, kind: st.over ? st.type : 'pgn', result: winner === 0 ? '1-0' : winner === 1 ? '0-1' : '1/2-1/2' };
+  }
+  S.result = null; S.tab = 'review';
+  clearPieces(); refresh();
+  startReview();
   return '';
 }
 
@@ -203,16 +232,52 @@ function takeback() {
   if (liveEnabled()) focus(S.view);
 }
 
-export function nav(k: number) {
-  k = Math.max(0, Math.min(S.plies.length, k));
-  if (k === S.view || S.retry) return;
+/* leva o tabuleiro à posição k (vizinha da atual, ou qualquer uma sem animação) */
+function showPosition(k: number, sound: boolean) {
   const fwd = k === S.view + 1;
   if (fwd) { const pl = S.plies[k - 1]; animate(pl.m, pl.color); }
   S.view = k; board.promo = null; clearSelection(true);
   S.arrowsExtra = []; S.hintMark = null;
   refresh();
-  if (fwd) sfx(S.plies[k - 1].cap ? 'capture' : 'move');
-  focus(k);
+  if (fwd && sound) sfx(S.plies[k - 1].cap ? 'capture' : 'move');
+}
+
+/* saltos no histórico passam por todos os lances intermediários. A duração total é limitada:
+   quanto mais lances o salto avança, mais rápido passa cada um */
+const JUMP_MS = 700, STEP_MAX = 130;   // duração máxima do salto e de cada lance
+const SLIDE_MIN = 70;                  // deslize mais curto que isso vira teleporte
+let replayId = 0;
+
+export function nav(k: number) {
+  k = Math.max(0, Math.min(S.plies.length, k));
+  if (S.retry) return;
+  const id = ++replayId;   // um novo salto interrompe o anterior
+  const distance = Math.abs(k - S.view);
+  if (!distance) { board.anim = 0; return; }
+  if (distance === 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    board.anim = 0; showPosition(k, true); focus(k); return;
+  }
+  const ms = Math.min(STEP_MAX, JUMP_MS / distance), slide = Math.round(Math.max(SLIDE_MIN, ms));
+  const gid = S.gameId, total = S.plies.length, start = S.view, dir = Math.sign(k - start);
+  const t0 = performance.now();
+  let done = 0;
+  const tick = () => {
+    /* outra coisa mudou o tabuleiro (lance novo, desfazer, outra partida): para aqui */
+    if (id !== replayId || gid !== S.gameId || total !== S.plies.length || S.view !== start + done * dir || S.retry) {
+      if (id === replayId) board.anim = 0;
+      return;
+    }
+    /* guia-se pelo relógio: se a tela não acompanhar, aplica vários lances no mesmo quadro */
+    const due = Math.min(distance, 1 + Math.floor((performance.now() - t0) / ms));
+    while (done < due) {
+      done++;
+      showPosition(start + done * dir, done === distance || (ms >= 90 && done === due));
+    }
+    if (done < distance) setTimeout(tick, Math.max(0, t0 + done * ms - performance.now()));
+    else { focus(k); setTimeout(() => { if (id === replayId) { board.anim = 0; emit(); } }, slide); }
+  };
+  board.anim = slide;
+  tick();
 }
 export function flipBoard() { flip(); refresh(); }
 

@@ -1,5 +1,6 @@
 /* Textos do treinador (em português): só monta frases a partir de fatos já calculados. */
 import { BAD_RANK, CLS } from './cls';
+import { cfg, REASON } from './config';
 import { positionAt, whiteScore } from './live';
 import { openingName } from './opening';
 import { S } from './state';
@@ -18,6 +19,7 @@ function material(cp: number) {
   if (cp >= 850) return 'a dama';
   if (cp >= 450) return 'uma torre';
   if (cp >= 280) return 'uma peça';
+  if (cp >= 150) return 'a qualidade';
   return 'um peão';
 }
 
@@ -64,6 +66,41 @@ function whyBad(n: number) {
 }
 function whiteOf(k: number) { return whiteScore(k); }
 
+const PROBLEM_TITLES: Record<ChessNS.Problem['kind'], string> = {
+  mated: 'Cuidado com o mate', missedMate: 'Mate perdido', material: 'Isso perde material',
+  missedMaterial: 'Chance perdida', draw: 'Empate à vista', position: 'Atenção à posição',
+};
+function lossWord(cp: number) {
+  if (cp >= 800) return 'a dama';
+  if (cp >= 400) return 'uma torre';
+  if (cp >= 200) return 'uma peça';
+  if (cp >= 150) return 'a qualidade';
+  return 'um peão';
+}
+
+/* o que vai acontecer por causa do lance n: { title, text } */
+export function problemText(n: number, p: ChessNS.Problem) {
+  const p0 = pos(n - 1), p1 = pos(n), before = S.an[n - 1], after = S.an[n];
+  const best = before && before.best ? p0.san(before.best) : '';
+  const reply = after?.pv?.[0] ? p1.san(after.pv[0]) : '';
+  const instead = best ? ' O melhor era ' + best + '.' : '';
+  let text = '';
+  switch (p.kind) {
+    case 'mated': text = 'Isso permite mate em ' + p.mateIn + (reply ? ': ' + reply : '') + '.' + instead; break;
+    case 'missedMate': text = 'Você tinha mate em ' + p.mateIn + ' com ' + best + '.'; break;
+    case 'material':
+      text = 'Isso perde ' + lossWord(p.lost!) + (p.line?.length ? ': o adversário joga ' + p.line.join(' ') : '') + '.' + instead; break;
+    case 'missedMaterial': text = 'Você podia ganhar ' + lossWord(p.lost!) + ' com ' + best + '.'; break;
+    case 'draw': text = 'Isso empata a partida ' + REASON[p.reason!] + ', e você estava ganhando.' + instead; break;
+    case 'position':
+      text = (p.reason === 'castling' ? 'Você perdeu o direito ao roque, e seu rei pode ficar exposto.'
+        : p.reason === 'shield' ? 'Esse peão protegia seu rei.' : 'Sua posição piora bastante.')
+        + (reply ? ' O adversário pode responder ' + reply + '.' : '') + instead;
+      break;
+  }
+  return { title: PROBLEM_TITLES[p.kind], text };
+}
+
 /* texto do veredito de um lance do jogador: { title, text } */
 export function verdictText(n: number) {
   const c = S.cls[n]!, ply = S.plies[n - 1], p0 = pos(n - 1), before = S.an[n - 1], after = S.an[n];
@@ -73,7 +110,7 @@ export function verdictText(n: number) {
   let ctx = describeMove(facts), moverMate = after && -after.score > MATE - 200 ? J.mateIn(after.score) : 0;
   switch (c.cls) {
     case 'brilliant':
-      text = 'Lance brilhante! Você entregou ' + material(c.sacrifice) + ' e a posição continua ótima para você.'; break;
+      text = 'Lance brilhante! Você entregou ' + material(c.sacrifice) + (moverMate ? ' para forçar o mate.' : ' e a posição continua ótima para você.'); break;
     case 'great':
       text = c.winBefore >= 60 ? 'Ótimo lance! Era o único que mantinha a vantagem.' :
              c.winBefore >= 40 ? 'Ótimo lance! Era o único que mantinha o equilíbrio.' : 'Ótimo lance! Era o único que segurava a posição.';
@@ -95,7 +132,7 @@ export function verdictText(n: number) {
 /* nota sobre o lance do computador, quando ele errou: oportunidade para o jogador */
 export function cpuMoveText(n: number) {
   const c = S.cls[n], ply = S.plies[n - 1];
-  if (!c || !BAD_RANK[c.cls]) return null;
+  if (!c || (BAD_RANK[c.cls] || 0) < (cfg.coachStyle === 'strict' ? 1 : 2)) return null;   // imprecisão do computador só no exigente
   const p1 = pos(n), after = S.an[n];
   let text = 'O computador errou com ' + ply.san + '. ';
   if (after && after.pv && after.pv[0]) {

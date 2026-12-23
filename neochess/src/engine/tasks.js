@@ -9,11 +9,12 @@
 'use strict';
 var C = root.Chess, MATE = C.MATE;
 
-/* níveis do computador: profundidade, tempo e "ruído" (erros propositais, em cp) */
+/* níveis do computador: profundidade, tempo, "ruído" (sorteio entre lances parecidos, em cp) e
+   deslizes: lapse = chance por lance de jogar sem olhar a resposta; maxLoss = maior perda (cp) num deslize */
 C.LEVELS = [null,
-  { depth: 1, timeMs: 200, noise: 260 },
-  { depth: 2, timeMs: 400, noise: 90 },
-  { depth: 3, timeMs: 900, noise: 22 },
+  { depth: 1, timeMs: 200, noise: 260, lapse: 0.35, maxLoss: 900 },
+  { depth: 2, timeMs: 400, noise: 90, lapse: 0.20, maxLoss: 550 },
+  { depth: 3, timeMs: 900, noise: 22, lapse: 0.08, maxLoss: 350, seesMate: true },
   { depth: 6, timeMs: 1800, noise: 0 },
   { depth: 10, timeMs: 3500, noise: 0 }
 ];
@@ -31,6 +32,10 @@ function play(task) {
   if (useBook) {
     var bm = C.Book.playMove(pos, sans);
     if (bm) return { id: task.id, type: 'result', move: bm, score: 0, depth: 0, book: true };
+  }
+  if (opts.lapse && Math.random() < opts.lapse) {
+    var slip = C.Human.lapse(pos, opts);
+    if (slip) return { id: task.id, type: 'result', move: slip, score: 0, depth: 0, lapse: true };
   }
   var r = C.search(pos, opts);
   return { id: task.id, type: 'result', move: r.move, score: r.score, depth: r.depth };

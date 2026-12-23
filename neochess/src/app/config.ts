@@ -30,7 +30,7 @@ export type ReviewDepth = keyof typeof REVIEW_PRESETS;
 export const REASON: Record<string, string> = {
   checkmate: 'por xeque-mate', timeout: 'por tempo esgotado', resign: 'por desistência', stalemate: 'por afogamento',
   insufficient: 'por material insuficiente', fifty: 'pela regra dos 50 lances', threefold: 'por tripla repetição',
-  agreement: 'por acordo', timeinsuf: 'tempo esgotado, mas o adversário não tem material para dar mate',
+  agreement: 'por acordo', pgn: 'segundo o PGN', timeinsuf: 'tempo esgotado, mas o adversário não tem material para dar mate',
 };
 
 export interface Config {
@@ -41,13 +41,13 @@ export interface Config {
   board: 'laranja' | 'verde' | 'azul';
   live: boolean;      // análise em tempo real (barra, selos, linhas do motor)
   coach: boolean;     // treinador
-  coachLevel: 'inaccuracy' | 'mistake' | 'blunder';
+  coachStyle: 'calm' | 'normal' | 'strict';   // quanto o treinador perdoa
   threats: boolean;   // desenhar ameaças do adversário
   reviewDepth: ReviewDepth;
 }
 export const cfg: Config = {
   mode: storage.get('mode', 'ai'), color: storage.get('color', 'white'), level: storage.get('level', 3), tc: storage.get('tc', 0),
   board: storage.get('board', 'laranja'), live: storage.get('live', true), coach: storage.get('coach', true),
-  coachLevel: storage.get('coachLevel', 'mistake'), threats: storage.get('threats', true), reviewDepth: storage.get('reviewDepth', 'fast'),
+  coachStyle: storage.get('coachStyle', 'normal'), threats: storage.get('threats', true), reviewDepth: storage.get('reviewDepth', 'fast'),
 };
 export function setCfg<K extends keyof Config>(key: K, value: Config[K]) { cfg[key] = value; storage.set(key, value); }

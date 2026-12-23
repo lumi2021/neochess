@@ -8,4 +8,7 @@ import './engine/search.js';
 import './engine/book.js';
 import './engine/explain.js';
 import './engine/judge.js';
+import './engine/coach.js';
+import './engine/human.js';
+import './engine/report.js';
 import './engine/tasks.js';

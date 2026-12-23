@@ -8,7 +8,8 @@
 var C = root.Chess, MATE = C.MATE;
 
 var LIMITS = { best: 0.005, excellent: 0.02, good: 0.05, inaccuracy: 0.10, mistake: 0.20 };   // acima de mistake = blunder
-var BRILLIANT_MIN_SACRIFICE = 250;   // cp entregues (aprox. uma peça menor)
+var BRILLIANT_MIN_SACRIFICE = 150;   // cp líquidos entregues (pega o sacrifício de qualidade)
+var BRILLIANT_MATE_SACRIFICE = 300;  // com posição já ganha, só vale se forçar mate entregando uma peça
 var GREAT_MIN_GAP = 0.15;            // 2ª melhor linha pior por pelo menos isso
 
 var isMate = function (s) { return Math.abs(s) > MATE - 200; };
@@ -61,7 +62,11 @@ function classify(inp) {
   else if (loss <= LIMITS.mistake) cls = 'mistake';
   else cls = 'blunder';
 
-  if ((cls === 'best' || cls === 'excellent') && inp.sacrifice >= BRILLIANT_MIN_SACRIFICE && wb < 92 && wa >= 50) cls = 'brilliant';
+  // posição ainda em disputa, ou sacrifício que força o mate (sem atrasar um mate que já existia)
+  var sound = wb < 92 && wa >= 50;
+  var mates = isMate(inp.afterScore) && inp.afterScore > 0 && inp.sacrifice >= BRILLIANT_MATE_SACRIFICE &&
+              (inp.playedMove === inp.bestMove || (isMate(inp.beforeScore) && inp.afterScore >= inp.beforeScore));
+  if ((cls === 'best' || cls === 'excellent') && inp.sacrifice >= BRILLIANT_MIN_SACRIFICE && (sound || mates)) cls = 'brilliant';
   else if (cls === 'best' && inp.secondScore !== null && inp.secondScore !== undefined && !inp.isRecapture &&
            wb < 97 && (wb - winPct(inp.secondScore)) / 100 >= GREAT_MIN_GAP) cls = 'great';
   if ((cls === 'inaccuracy' || cls === 'mistake') && inp.prevOppLoss >= 0.10 && wb >= 60) cls = 'miss';

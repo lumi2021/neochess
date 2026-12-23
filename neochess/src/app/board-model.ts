@@ -19,6 +19,7 @@ export const board = {
   sel: { sq: -1, targets: {} as Record<number, number>, hover: -1 },
   promo: null as null | { from: number; to: number },
   toast: { msg: '', show: false },
+  anim: 0,   // duração (ms) de cada deslize durante um salto no histórico; 0 = a do CSS
 };
 
 export function clearSelection(silent?: boolean) {

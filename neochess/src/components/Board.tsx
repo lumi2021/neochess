@@ -1,5 +1,5 @@
 /* Tabuleiro: casas, peças animadas, arrastar/clicar, destaques, setas, selos, promoção, resultado e aviso. */
-import { memo, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
+import { memo, useLayoutEffect, useRef, type PointerEvent as ReactPointerEvent, type CSSProperties } from 'react';
 import { openNewGame, setTab } from '../app/actions';
 import { board, cancelPromo, clearSelection, select } from '../app/board-model';
 import { rematch } from '../app/game';
@@ -211,7 +211,7 @@ export function Board() {
     <div className="board" ref={boardRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}>
       <Squares flipped={S.flipped} />
       <Highlights />
-      <div className="layer" ref={piecesRef}>
+      <div className="layer" ref={piecesRef} style={board.anim ? ({ '--anim': board.anim + 'ms' } as CSSProperties) : undefined}>
         {board.pieces.map((p) => (
           <div key={p.id} className={'piece' + (p.gone ? ' gone' : '') + (p.appear ? ' appear' : '')} data-sq={p.gone ? undefined : p.sq} style={{ transform: transformOf(p.sq) }}>
             <Piece code={p.code} />

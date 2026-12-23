@@ -7,7 +7,9 @@ export interface Analysis {
 export type ClsName =
   | 'brilliant' | 'great' | 'best' | 'excellent' | 'good' | 'book'
   | 'inaccuracy' | 'mistake' | 'miss' | 'blunder' | 'forced';
-export interface MoveClass extends Omit<ChessNS.Verdict, 'cls'> { cls: ClsName; n: number; best: number; sacrifice: number }
+export interface MoveClass extends Omit<ChessNS.Verdict, 'cls'> { cls: ClsName; n: number; best: number; sacrifice: number;
+  flagged?: boolean;   // o treinador avisou sobre este lance (false = deixou passar)
+}
 export interface Arrow { from: number; to: number; kind: 'best' | 'hint' | 'threat' }
 export interface Mark { sq: number; kind: string }
 export interface CardAction { act: () => void; label: string; primary?: boolean }
@@ -17,7 +19,17 @@ export interface Card {
   n?: number; cls?: ClsName; san?: string; actions?: CardAction[];
 }
 export interface FeedItem { n: number; who: 'you' | 'cpu'; san: string; cls: ClsName; text: string }
-export interface ReviewSummary { acc: (number | null)[]; counts: Partial<Record<ClsName, number>>[] }
+export type Phase = 'opening' | 'middle' | 'end';
+export interface PhaseReport {
+  of: Phase[];                            // of[k] = fase do lance k
+  middle: number | null; end: number | null;   // primeiro lance de cada fase
+  acc: Record<Phase, (number | null)[]>;  // [brancas, pretas]
+}
+export interface Moment { k: number; tone: 'good' | 'bad' | 'info'; title: string; cls?: ClsName }
+export interface ReviewSummary {
+  acc: (number | null)[]; counts: Partial<Record<ClsName, number>>[];
+  phases: PhaseReport; moments: Moment[];
+}
 export interface ReviewState { state: 'idle' | 'running' | 'done'; done: number; total: number; summary: ReviewSummary | null }
 export interface Retry {
   n: number; pos: ChessNS.Position; base: string; bestMove: number; bestScore: number; depth: number;

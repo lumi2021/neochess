@@ -1,11 +1,18 @@
 import { setThreats, toggleAnalysis } from '../app/actions';
 import * as coach from '../app/coach';
 import { cfg, setCfg } from '../app/config';
+import { refresh } from '../app/game';
 import { liveEnabled, pvText, sideAt } from '../app/live';
 import { S } from '../app/state';
-import { emit, useGame } from '../app/store';
+import { useGame } from '../app/store';
 import { Choices, Switch } from './controls';
 import { Badge, Icon } from './icons';
+
+const STYLE_HINTS = {
+  calm: 'Só avisa de peça perdida, mate ou queda muito grande.',
+  normal: 'Avisa de material perdido (até um peão), mate, ganho de peça desperdiçado e queda grande.',
+  strict: 'Comenta todos os lances, inclusive imprecisões.',
+};
 
 function EngineLines() {
   if (!liveEnabled()) return <p className="note">A análise em tempo real está desligada.</p>;
@@ -31,9 +38,10 @@ export function CoachPane() {
       <div className="toggle"><span>Análise em tempo real</span><Switch label="Análise em tempo real" checked={cfg.live} onChange={(v) => toggleAnalysis('live', v)} /></div>
       <div id="coachSettings" hidden={!ai || !cfg.coach}>
         <div className="field">
-          <span className="lbl">Oferecer “tentar de novo” a partir de</span>
-          <Choices value={cfg.coachLevel} onChange={(v) => { setCfg('coachLevel', v); emit(); }}
-            options={[{ value: 'inaccuracy', label: 'Imprecisão' }, { value: 'mistake', label: 'Erro' }, { value: 'blunder', label: 'Erro grave' }]} />
+          <span className="lbl">Estilo do treinador</span>
+          <Choices value={cfg.coachStyle} onChange={(v) => { setCfg('coachStyle', v); refresh(); }}
+            options={[{ value: 'calm', label: 'Tranquilo' }, { value: 'normal', label: 'Normal' }, { value: 'strict', label: 'Exigente' }]} />
+          <div className="lvl-hint">{STYLE_HINTS[cfg.coachStyle]}</div>
         </div>
         <div className="toggle"><span>Mostrar ameaças no tabuleiro</span><Switch label="Mostrar ameaças" checked={cfg.threats} onChange={setThreats} /></div>
       </div>

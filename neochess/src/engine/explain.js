@@ -93,13 +93,27 @@ function moveFacts(pos, m) {
   };
 }
 
-/* quanto material (cp) o lance m entrega, supondo que o adversário capture da melhor forma */
+/* maior ganho que o adversário já teria se fosse a vez dele. Vale também em xeque:
+   a "captura" do rei é ignorada, só interessam as outras peças. */
+function alreadyHanging(pos) {
+  pos.makeNull();
+  var best = winningCaptures(pos, 1).filter(function (c) { return c.victim !== K; })[0];
+  pos.unmakeNull();
+  return best ? best.gain : 0;
+}
+
+/* quanto material (cp) o lance m passa a oferecer, supondo que o adversário capture da melhor forma.
+   Só conta o que o próprio lance entregou (peça que já estava pendurada não é sacrifício)
+   e só quando há uma peça (cavalo ou maior) para ser capturada: peão solto não conta. */
 function sacrifice(pos, m) {
-  var m0 = mat(pos), us = pos.turn;
+  var m0 = mat(pos), us = pos.turn, before = alreadyHanging(pos);
   pos.make(m);
-  var q = pos.isAttacked(pos.king[us], us ^ 1) ? 0 : Q(pos, -INF, INF, 0);
+  var net = 0;
+  if (!pos.isAttacked(pos.king[us], us ^ 1) && winningCaptures(pos, 90).some(function (c) { return VALUE[c.victim] >= VALUE[C.N]; })) {
+    net = m0 + Q(pos, -INF, INF, 0) - before;
+  }
   pos.unmake();
-  return m0 + q;
+  return Math.max(0, net);
 }
 
 /* depois do lance m, quais peças de quem jogou o adversário captura com lucro? */

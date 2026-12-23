@@ -1,5 +1,6 @@
 /* Abertura, status, lista de lances, confirmação, navegação e ações. */
 import { useLayoutEffect, useRef } from 'react';
+import { badgeVisible } from '../app/coach';
 import { REASON } from '../app/config';
 import { acceptDraw, flipBoard, isLive, nav, offerDraw, resign, undo } from '../app/game';
 import { liveEnabled } from '../app/live';
@@ -16,7 +17,7 @@ function Ply({ idx }: { idx: number }) {
   return (
     <button className={'ply' + (S.view === idx ? ' cur' : '')} onClick={() => nav(idx)}>
       {mm ? <><Figurine type={FIG[mm[1]]} /><span>{mm[2]}</span></> : <span>{p.san}</span>}
-      {liveEnabled() && c && c.cls !== 'forced' && <Badge cls={c.cls} />}
+      {liveEnabled() && c && c.cls !== 'forced' && badgeVisible(idx) && <Badge cls={c.cls} />}
     </button>
   );
 }

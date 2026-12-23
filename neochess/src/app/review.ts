@@ -1,14 +1,15 @@
 /* Revisão profunda da partida (vários workers em paralelo) e modo "tentar de novo". */
 import { animate, resetBoard, setController, show, toast } from './board-model';
-import { BAD_RANK, CLS } from './cls';
+import { CLS } from './cls';
 import { cfg, REVIEW_PRESETS } from './config';
 import { createWorker, poolSize, type EngineWorker } from './engine-client';
 import { gameController, nav, refresh } from './game';
 import { makeClass, positionAt, stopLive } from './live';
+import { buildMoments, buildPhases } from './report';
 import { sfx } from './sound';
 import { idleReview, S } from './state';
 import { emit } from './store';
-import type { CardAction, CardKind, ClsName, Controller, View } from './types';
+import type { CardAction, CardKind, ClsName, Controller, Moment, View } from './types';
 
 let pool: EngineWorker[] = [], runId = 0;
 
@@ -65,7 +66,9 @@ function finalize() {
     acc[col].push(c.accuracy); counts[col][c.cls] = (counts[col][c.cls] || 0) + 1;
   }
   const avg = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
-  S.review = { state: 'done', done: S.review.total, total: S.review.total, summary: { acc: [avg(acc[0]), avg(acc[1])], counts } };
+  const phases = buildPhases();
+  S.review = { state: 'done', done: S.review.total, total: S.review.total,
+               summary: { acc: [avg(acc[0]), avg(acc[1])], counts, phases, moments: buildMoments(phases) } };
   pool = [];
   S.tab = 'review';
   refresh();
@@ -79,13 +82,11 @@ export function showReviewBest(k: number) {
   S.arrowsExtra = S.arrowsExtra.length ? [] : [{ from: f.from, to: f.to, kind: 'best' }];
   refresh();
 }
-/* pula para o próximo/anterior lance ruim */
-export function jump(dir: 1 | -1) {
-  for (let k = S.view + dir; k >= 1 && k <= S.plies.length; k += dir) {
-    const c = S.cls[k], ply = S.plies[k - 1];
-    if (c && (BAD_RANK[c.cls] || 0) >= 2 && (S.mode === 'pvp' || ply.color === S.human)) { nav(k); return; }
-  }
-  toast(dir > 0 ? 'Não há mais erros adiante.' : 'Não há erros antes deste lance.');
+/* pula para o próximo/anterior momento (lista já filtrada) */
+export function jump(dir: 1 | -1, moments: Moment[]) {
+  const list = dir > 0 ? moments.filter((m) => m.k > S.view) : moments.filter((m) => m.k < S.view).reverse();
+  if (list.length) nav(list[0].k);
+  else toast(dir > 0 ? 'Não há mais momentos adiante.' : 'Não há momentos antes deste lance.');
 }
 
 /* ---------- "tentar de novo" ---------- */
