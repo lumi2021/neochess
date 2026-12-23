@@ -1,14 +1,20 @@
 /* Ações de configuração disparadas pelos componentes. */
+import { setLang, type Lang } from '../i18n';
 import * as coach from './coach';
 import { cfg, setCfg, storage } from './config';
-import { refresh } from './game';
+import { refresh, resumeGame } from './game';
+import { closePuzzle } from './puzzle';
 import { focus, stopLive } from './live';
 import { sfx } from './sound';
 import { S } from './state';
 import { emit } from './store';
 import type { Tab } from './types';
 
-export function setTab(tab: Tab) { S.tab = tab; emit(); }
+export function setTab(tab: Tab) {
+  S.tab = tab;
+  if (tab !== 'puzzle') closePuzzle(resumeGame);
+  emit();
+}
 export function openNewGame() { S.result = null; setTab('new'); }
 
 export function setSound(v: boolean) { S.sound = v; storage.set('sound', v); emit(); if (v) sfx('start'); }
@@ -23,4 +29,5 @@ export function toggleAnalysis(key: 'live' | 'coach', value: boolean) {
   }
   refresh();
 }
+export function setLanguage(v: Lang) { setLang(v); refresh(); }
 export function setThreats(v: boolean) { setCfg('threats', v); refresh(); }

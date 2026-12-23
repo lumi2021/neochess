@@ -7,13 +7,15 @@ export interface PgnGame {
 }
 
 const PIECES = ' PNBRQK';
+/* erro com código: a interface traduz */
+const fail = (code: string, ...args: unknown[]) => Object.assign(new Error(code), { args });
 
 /* remove comentários {…} e ;…, e variantes (…) mesmo aninhadas */
 function stripNoise(text: string) {
   let out = '', depth = 0;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
-    if (c === '{') { const end = text.indexOf('}', i); if (end < 0) throw new Error('comentário sem "}"'); i = end; out += ' '; }
+    if (c === '{') { const end = text.indexOf('}', i); if (end < 0) throw fail('pgn.comment'); i = end; out += ' '; }
     else if (c === ';') { const end = text.indexOf('\n', i); i = end < 0 ? text.length : end; out += ' '; }
     else if (c === '(') depth++;
     else if (c === ')') { depth--; out += ' '; }
@@ -61,11 +63,11 @@ export function parsePgn(input: string): PgnGame {
     const m = findMove(pos, token);
     if (m === undefined) {
       const n = moves.length;
-      throw new Error(`lance "${token}" não reconhecido ou ilegal (${Math.floor(n / 2) + 1}º lance das ${pos.turn ? 'pretas' : 'brancas'})`);
+      throw fail('pgn.move', token, Math.floor(n / 2) + 1, pos.turn === 0);
     }
     moves.push(m); pos.make(m);
   }
-  if (!moves.length) throw new Error('nenhum lance encontrado');
+  if (!moves.length) throw fail('pgn.empty');
   if (!['1-0', '0-1', '1/2-1/2'].includes(result)) result = '*';
-  return { fen, moves, names: [tags.White || 'Brancas', tags.Black || 'Pretas'], result };
+  return { fen, moves, names: [tags.White || '', tags.Black || ''], result };
 }

@@ -17,6 +17,10 @@
 .h.check { background: radial-gradient(circle, #ff2a1f 0%, #e11 28%, rgba(190, 0, 0, 0) 78%); }
 .h.hover { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .55); }
 .h.hintfrom { background: rgba(74, 163, 223, .3); box-shadow: inset 0 0 0 4px rgba(74, 163, 223, .9); }
+.h.pz-pick { background: rgba(74, 163, 223, .35); box-shadow: inset 0 0 0 4px rgba(74, 163, 223, .95); }
+.h.pz-ok { background: rgba(105, 176, 40, .45); box-shadow: inset 0 0 0 4px #4f8a1c; }
+.h.pz-miss { background: rgba(255, 209, 102, .35); box-shadow: inset 0 0 0 4px #e0a100; }
+.h.pz-wrong { background: rgba(202, 52, 49, .45); box-shadow: inset 0 0 0 4px #a52a27; }
 .h.dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(30, 20, 8, .26); }
 .h.ring { background: radial-gradient(circle, transparent 0 63%, rgba(30, 20, 8, .26) 64% 100%); }
 

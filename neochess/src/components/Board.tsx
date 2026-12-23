@@ -6,6 +6,7 @@ import { rematch } from '../app/game';
 import { startReview } from '../app/review';
 import { S } from '../app/state';
 import { emit, useGame } from '../app/store';
+import { t as tx, tr } from '../i18n';
 import { Badge } from './icons';
 import { Piece } from './pieces';
 
@@ -87,7 +88,6 @@ function SquareBadge() {
   );
 }
 
-const PROMO_LABELS = ['', '', 'Cavalo', 'Bispo', 'Torre', 'Dama'];
 function Promotion() {
   const promo = board.promo, ctrl = board.ctrl;
   if (!promo || !ctrl) return null;
@@ -100,25 +100,25 @@ function Promotion() {
   return (
     <div className={'promo' + (up ? ' up' : '')} style={{ left: p.c * 12.5 + '%', [up ? 'bottom' : 'top']: 0 }}>
       {[Chess.Q, Chess.N, Chess.R, Chess.B].map((t) => (
-        <button key={t} aria-label={PROMO_LABELS[t]} onPointerDown={(e) => choose(e, t)}><Piece code={t | (color << 3)} /></button>
+        <button key={t} aria-label={tx().board.pieces[t]} onPointerDown={(e) => choose(e, t)}><Piece code={t | (color << 3)} /></button>
       ))}
-      <button className="x" onPointerDown={(e) => { e.stopPropagation(); cancelPromo(); }}>Cancelar</button>
+      <button className="x" onPointerDown={(e) => { e.stopPropagation(); cancelPromo(); }}>{tx().cancel}</button>
     </div>
   );
 }
 
 function Result() {
-  const r = S.result;
+  const r = S.puzzle ? null : S.result;
   return (
     <div className="result" hidden={!r}>
       <div className="result-card" role="dialog" aria-labelledby="resTitle">
-        <h2 id="resTitle">{r?.title}</h2>
-        <p>{r?.sub}</p>
+        <h2 id="resTitle">{r && tr(r.title)}</h2>
+        <p>{r && tr(r.sub)}</p>
         <div className="result-actions">
-          <button className="btn primary" onClick={rematch}>Revanche</button>
-          <button className="btn" onClick={() => { S.result = null; setTab('review'); if (S.review.state !== 'done') startReview(); }}>Revisar partida</button>
-          <button className="btn" onClick={openNewGame}>Nova partida</button>
-          <button className="btn" onClick={() => { S.result = null; emit(); }}>Ver tabuleiro</button>
+          <button className="btn primary" onClick={rematch}>{tx().board.rematch}</button>
+          <button className="btn" onClick={() => { S.result = null; setTab('review'); if (S.review.state !== 'done') startReview(); }}>{tx().board.review}</button>
+          <button className="btn" onClick={openNewGame}>{tx().board.newGame}</button>
+          <button className="btn" onClick={() => { S.result = null; emit(); }}>{tx().board.view}</button>
         </div>
       </div>
     </div>
@@ -166,7 +166,7 @@ export function Board() {
     if (e.button > 0 || !ctrl) return;
     if (board.promo) { cancelPromo(); return; }
     const sq = sqFromPoint(rect(), e.clientX, e.clientY);
-    if (sq < 0 || !ctrl.canPlay()) return;
+    if (sq < 0 || ctrl.onSquare?.(sq) || !ctrl.canPlay()) return;
     if (board.sel.sq >= 0 && board.sel.targets[sq] !== undefined) { tryMove(board.sel.sq, sq, null); return; }
     const p = ctrl.board()[sq];
     if (p && (p >> 3) === ctrl.turn()) {

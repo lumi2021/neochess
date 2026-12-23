@@ -1,9 +1,9 @@
 /* Cartões dos jogadores, relógios e peças capturadas. */
 import { useSyncExternalStore } from 'react';
-import { LEVEL_NAMES } from '../app/config';
 import { fmtClock, isLive } from '../app/game';
 import { S } from '../app/state';
 import { clockStore, useGame } from '../app/store';
+import { t as tx } from '../i18n';
 import { Icon } from './icons';
 import { Piece } from './pieces';
 
@@ -19,16 +19,18 @@ function Clock({ color }: { color: number }) {
 
 export function Player({ position }: { position: 'top' | 'bottom' }) {
   useGame();
+  if (S.puzzle) return <div className="player" aria-hidden="true" />;
   const bottom = S.flipped ? 1 : 0, c = position === 'bottom' ? bottom : 1 - bottom, o = c ^ 1;
   const cnt = [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]], mat = [0, 0];
   S.views[S.view].board.forEach((p) => { if (p) { cnt[p >> 3][p & 7]++; mat[p >> 3] += VALUE[p & 7]; } });
 
   let name: string, sub: string, icon: 'user' | 'bot' = 'user';
+  const m = tx(), colorName = c === 0 ? m.white : m.black;
   if (S.mode === 'ai') {
-    if (c === S.human) { name = 'Você'; sub = c === 0 ? 'Brancas' : 'Pretas'; }
-    else { name = 'Computador'; sub = 'Nível ' + S.level + ' · ' + LEVEL_NAMES[S.level] + (S.thinking ? ' · pensando…' : ''); icon = 'bot'; }
-  } else if (S.names) { name = S.names[c]; sub = c === 0 ? 'Brancas' : 'Pretas'; }
-  else { name = c === 0 ? 'Brancas' : 'Pretas'; sub = 'Jogador ' + (c + 1); }
+    if (c === S.human) { name = m.you; sub = colorName; }
+    else { name = m.computer; sub = m.players.level(S.level, m.levelNames[S.level]) + (S.thinking ? ' · ' + m.players.thinking : ''); icon = 'bot'; }
+  } else if (S.names) { name = S.names[c] || colorName; sub = colorName; }
+  else { name = colorName; sub = m.players.player(c + 1); }
 
   const captured: number[] = [];
   for (let t = Chess.Q; t >= Chess.P; t--) {

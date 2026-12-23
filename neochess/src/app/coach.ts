@@ -1,6 +1,7 @@
 /* Treinador: comenta os lances, avisa de ameaças, dá dicas e oferece "tentar de novo". */
+import { loc, t, tr } from '../i18n';
 import { toast } from './board-model';
-import { BAD_RANK, CLS } from './cls';
+import { BAD_RANK } from './cls';
 import { cpuMoveText, hintMove, hintPiece, problemText, threatsText, verdictText } from './coach-text';
 import { cfg } from './config';
 import { isLive, refreshBoard } from './game';
@@ -24,7 +25,7 @@ function pushFeed(item: FeedItem) { S.feed.push(item); if (S.feed.length > 80) S
 
 export function welcome() {
   if (!coachEnabled()) { S.card = null; return; }
-  setCard({ kind: 'info', title: 'Treinador', text: 'Só vou interromper quando um lance trouxer um problema de verdade. Boa partida!' });
+  setCard({ kind: 'info', title: loc(() => t().coach.title), text: loc(() => t().coach.welcome) });
 }
 
 /* selo de erro durante a partida só aparece se o treinador avisou sobre o lance */
@@ -56,10 +57,11 @@ export function onVerdict(n: number, cls: MoveClass | null, gating: boolean): Pr
     cls.flagged = bad;
     /* sem problema, o treinador fica quieto (exceto no exigente e para elogiar lances notáveis) */
     if (!bad && !strict() && cls.cls !== 'brilliant' && cls.cls !== 'great') { clearCard(); return Promise.resolve('continue'); }
-    const v = problem ? problemText(n, problem) : verdictText(n);
+    const say = () => (problem ? problemText(n, problem) : verdictText(n));
+    const title = loc(() => say().title), text = loc(() => say().text);
     const shown = problem && !BAD_RANK[cls.cls] ? 'inaccuracy' : cls.cls;
-    pushFeed({ n, who: 'you', san: ply.san, cls: shown, text: v.text });
-    const base = { who: 'you' as const, n, cls: shown, san: ply.san, title: v.title, text: v.text };
+    pushFeed({ n, who: 'you', san: ply.san, cls: shown, text });
+    const base = { who: 'you' as const, n, cls: shown, san: ply.san, title, text };
     if (gating && bad) {
       sfx('bad');
       return new Promise<Decision>((resolve) => {
@@ -67,9 +69,9 @@ export function onVerdict(n: number, cls: MoveClass | null, gating: boolean): Pr
         setCard({
           ...base, kind: 'mistake',
           actions: [
-            { act: () => resolvePrompt('retry'), label: 'Tentar de novo', primary: true },
-            { act: showPromptBest, label: 'Ver melhor lance' },
-            { act: () => resolvePrompt('continue'), label: 'Continuar assim' },
+            { act: () => resolvePrompt('retry'), label: loc(() => t().coach.retry), primary: true },
+            { act: showPromptBest, label: loc(() => t().coach.seeBest) },
+            { act: () => resolvePrompt('continue'), label: loc(() => t().coach.keep) },
           ],
         });
       });
@@ -81,22 +83,25 @@ export function onVerdict(n: number, cls: MoveClass | null, gating: boolean): Pr
   /* lance do computador: comenta erro dele e ameaças contra você */
   const v = cpuMoveText(n);
   const th = (S.over || S.pos.turn !== S.human) ? [] : Chess.Explain.threatsAgainst(S.pos, S.human);
-  const thText = threatsText(th);
+  const threatening = th.length > 0;
   cls.flagged = !!v;
-  if (!v && !thText && !strict()) {
+  if (!v && !threatening && !strict()) {
     if (!(S.card?.who === 'you' && S.card.n === n - 1)) clearCard();   // mantém o elogio ao seu lance
     return Promise.resolve('continue');
   }
-  let text = v ? v.text : '';
-  const title = v ? v.title : thText ? 'Atenção' : 'Computador: ' + ply.san;
-  if (!v && strict()) {
-    text = CLS[cls.cls].label === 'Teórico' && openingName()
-      ? 'Abertura: ' + openingName() + '.'
-      : 'Jogou ' + ply.san + ' (' + CLS[cls.cls].label.toLowerCase() + ').';
-  }
-  if (thText) text = (text ? text + ' ' : '') + thText.replace(/^Atenção: (.)/, (_, c: string) => (text ? 'Atenção: ' + c : c.toUpperCase()));
+  const body = () => {
+    let text = cpuMoveText(n)?.text ?? '';
+    if (!v && strict()) {
+      const name = cls.cls === 'book' ? openingName() : null;
+      text = name ? t().coach.opening(name) : t().coach.played(ply.san, t().cls[cls.cls]);
+    }
+    if (threatening) text = (text ? text + ' ' : '') + threatsText(th, !!text);
+    return text;
+  };
+  const title = loc(() => cpuMoveText(n)?.title ?? (threatening ? t().coach.attention : t().coach.computerMove(ply.san)));
+  const text = loc(body);
   if (!S.over) pushFeed({ n, who: 'cpu', san: ply.san, cls: cls.cls, text });
-  setCard({ kind: v || thText ? 'alert' : 'verdict', who: 'cpu', face: !v && thText ? '😬' : null, n, cls: cls.cls, san: ply.san, title, text });
+  setCard({ kind: v || threatening ? 'alert' : 'verdict', who: 'cpu', face: !v && threatening ? '😬' : null, n, cls: cls.cls, san: ply.san, title, text });
   return Promise.resolve('continue');
 }
 
@@ -104,7 +109,7 @@ export function cancelPrompt() { if (prompt) { const p = prompt; prompt = null; 
 function resolvePrompt(v: Decision) { if (prompt) { const p = prompt; prompt = null; S.card = null; p.resolve(v); emit(); } }
 
 export function afterTakeback() {
-  setCard({ kind: 'info', title: 'Tente de novo', text: 'Lance desfeito. Procure uma alternativa melhor. Se precisar, peça uma dica.' });
+  setCard({ kind: 'info', title: loc(() => t().coach.againTitle), text: loc(() => t().coach.againText) });
 }
 
 function showPromptBest() {
@@ -113,7 +118,8 @@ function showPromptBest() {
   if (!before || !before.best || !S.card) return;
   const f = Chess.Explain.moveFacts(positionAt(n - 1), before.best);
   S.arrowsExtra = [{ from: f.from, to: f.to, kind: 'best' }];
-  if (!S.card.text.includes(f.san)) S.card.text += ' Melhor: ' + f.san + '.';
+  const old = S.card.text;
+  if (!tr(old).includes(f.san)) S.card.text = loc(() => tr(old) + ' ' + t().coach.best(f.san));
   refreshBoard(); emit();
 }
 
@@ -137,22 +143,22 @@ function currentBest(cb: (e: Analysis, n: number) => void, tries = 0) {
   const n = S.plies.length, e = S.an[n];
   if (e && e.best && e.depth >= 6) { cb(e, n); return; }
   focus(n);
-  if (tries > 12) { toast('O motor ainda está analisando. Tente de novo em instantes.'); return; }
+  if (tries > 12) { toast(t().coach.stillAnalysing); return; }
   setTimeout(() => { if (S.plies.length === n && !S.over) currentBest(cb, tries + 1); }, 450);
 }
 export function hint() {
   if (S.over || !isLive() || S.awaiting) return;
-  if (!liveEnabled()) { toast('Ligue a análise em tempo real para pedir dicas.'); return; }
+  if (!liveEnabled()) { toast(t().coach.needLive); return; }
   currentBest((e, n) => {
     const f = Chess.Explain.moveFacts(positionAt(n), e.best);
     if (S.hint.k !== n) S.hint = { level: 0, k: n };
     S.hint.level++;
     if (S.hint.level === 1) {
       S.arrowsExtra = []; S.hintMark = f.from;
-      setCard({ kind: 'hint', title: 'Dica', text: hintPiece(f) + ' Peça de novo para ver o lance.' });
+      setCard({ kind: 'hint', title: loc(() => t().coach.hint), text: loc(() => hintPiece(f) + ' ' + t().coach.askAgain) });
     } else {
       S.hintMark = null; S.arrowsExtra = [{ from: f.from, to: f.to, kind: 'hint' }];
-      setCard({ kind: 'hint', title: 'Dica', text: hintMove(f) });
+      setCard({ kind: 'hint', title: loc(() => t().coach.hint), text: loc(() => hintMove(f)) });
     }
     refreshBoard(); emit();
   });

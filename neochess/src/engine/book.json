@@ -1,241 +1,241 @@
 {
   "e4": {
-    "name": "Abertura do Peão do Rei",
+    "name": "Abertura do Peão do Rei", "en": "King's Pawn Opening",
     "variants": {
       "e5": {
-        "name": "Jogo Aberto",
+        "name": "Jogo Aberto", "en": "Open Game",
         "variants": {
           "Nf3": {
-            "name": "Abertura do Cavalo do Rei",
+            "name": "Abertura do Cavalo do Rei", "en": "King's Knight Opening",
             "variants": {
               "Nc6": {
-                "name": "Cavalo do Rei: Variante Normal",
+                "name": "Cavalo do Rei: Variante Normal", "en": "King's Knight: Normal Variation",
                 "variants": {
                   "Bc4": {
-                    "name": "Abertura Italiana",
+                    "name": "Abertura Italiana", "en": "Italian Game",
                     "variants": {
                       "Bc5": {
-                        "name": "Giuoco Piano",
+                        "name": "Giuoco Piano", "en": "Giuoco Piano",
                         "variants": {
                           "b4": {
-                            "name": "Gambito Evans",
+                            "name": "Gambito Evans", "en": "Evans Gambit",
                             "variants": {
-                              "Bxb4 c3 Ba5 d4": { "name": "*" }
+                              "Bxb4 c3 Ba5 d4": { "name": "*", "en": "*" }
                             }
                           },
-                          "Bxf7+": { "name": "Gambito Jerome", "theory": false },
-                          "c3 Nf6 d4 exd4 cxd4 Bb4+": { "name": "*: Variante Møller" },
-                          "c3 Nf6 d3 d6 O-O O-O": { "name": "Giuoco Pianissimo" }
+                          "Bxf7+": { "name": "Gambito Jerome", "en": "Jerome Gambit", "theory": false },
+                          "c3 Nf6 d4 exd4 cxd4 Bb4+": { "name": "*: Variante Møller", "en": "*: Møller Variation" },
+                          "c3 Nf6 d3 d6 O-O O-O": { "name": "Giuoco Pianissimo", "en": "Giuoco Pianissimo" }
                         }
                       },
                       "Nf6": {
-                        "name": "Defesa dos Dois Cavalos",
+                        "name": "Defesa dos Dois Cavalos", "en": "Two Knights Defense",
                         "variants": {
-                          "d3": { "name": "Italiana: Giuoco Pianissimo" },
-                          "Ng5 Bc5": { "name": "Dois Cavalos: Contra-ataque Traxler" },
+                          "d3": { "name": "Italiana: Giuoco Pianissimo", "en": "Italian: Giuoco Pianissimo" },
+                          "Ng5 Bc5": { "name": "Dois Cavalos: Contra-ataque Traxler", "en": "Two Knights: Traxler Counterattack" },
                           "Ng5 d5 exd5 Nxd5": {
-                            "name": "Dois Cavalos: Ataque Ng5",
+                            "name": "Dois Cavalos: Ataque Ng5", "en": "Two Knights: Knight Attack (Ng5)",
                             "variants": {
-                              "Nxf7": { "name": "Dois Cavalos: Ataque Fegatello (Fígado Frito)" }
+                              "Nxf7": { "name": "Dois Cavalos: Ataque Fegatello (Fígado Frito)", "en": "Two Knights: Fried Liver Attack" }
                             }
                           }
                         }
                       },
-                      "Nd4": { "name": "Gambito Blackburne Shilling" },
-                      "f5": { "name": "Italiana: Gambito Rousseau" },
-                      "Be7": { "name": "Defesa Húngara" }
+                      "Nd4": { "name": "Gambito Blackburne Shilling", "en": "Blackburne Shilling Gambit" },
+                      "f5": { "name": "Italiana: Gambito Rousseau", "en": "Italian: Rousseau Gambit" },
+                      "Be7": { "name": "Defesa Húngara", "en": "Hungarian Defense" }
                     }
                   },
                   "Bb5": {
-                    "name": "Abertura Espanhola (Ruy Lopez)",
+                    "name": "Abertura Espanhola (Ruy Lopez)", "en": "Ruy Lopez (Spanish Opening)",
                     "variants": {
                       "a6": {
-                        "name": "Ruy Lopez: Defesa Morphy",
+                        "name": "Ruy Lopez: Defesa Morphy", "en": "Ruy Lopez: Morphy Defense",
                         "variants": {
-                          "Bxc6 dxc6": { "name": "Ruy Lopez: Variante da Troca" },
-                          "Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5": { "name": "Ruy Lopez: Ataque Marshall" },
-                          "Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3": { "name": "Ruy Lopez: Variante Fechada" }
+                          "Bxc6 dxc6": { "name": "Ruy Lopez: Variante da Troca", "en": "Ruy Lopez: Exchange Variation" },
+                          "Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5": { "name": "Ruy Lopez: Ataque Marshall", "en": "Ruy Lopez: Marshall Attack" },
+                          "Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3": { "name": "Ruy Lopez: Variante Fechada", "en": "Ruy Lopez: Closed Variation" }
                         }
                       },
-                      "f5": { "name": "Ruy Lopez: Gambito Schliemann" },
-                      "Nd4": { "name": "Ruy Lopez: Defesa Bird" },
-                      "Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5": { "name": "Ruy Lopez: Defesa Berlim" }
+                      "f5": { "name": "Ruy Lopez: Gambito Schliemann", "en": "Ruy Lopez: Schliemann Gambit" },
+                      "Nd4": { "name": "Ruy Lopez: Defesa Bird", "en": "Ruy Lopez: Bird's Defense" },
+                      "Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5": { "name": "Ruy Lopez: Defesa Berlim", "en": "Ruy Lopez: Berlin Defense" }
                     }
                   },
                   "d4": {
-                    "name": "Abertura Escocesa",
+                    "name": "Abertura Escocesa", "en": "Scotch Opening",
                     "variants": {
                       "exd4 Nxd4": {
-                        "name": "Escocesa",
+                        "name": "Escocesa", "en": "Scotch Game",
                         "variants": {
-                          "Nf6": { "name": "*: Variante Schmidt" },
-                          "Bc5": { "name": "*: Variante Clássica" },
-                          "Qh4": { "name": "*: Gambito Steinitz" }
+                          "Nf6": { "name": "*: Variante Schmidt", "en": "*: Schmidt Variation" },
+                          "Bc5": { "name": "*: Variante Clássica", "en": "*: Classical Variation" },
+                          "Qh4": { "name": "*: Gambito Steinitz", "en": "*: Steinitz Gambit" }
                         }
                       },
-                      "exd4 Bc4": { "name": "Gambito Escocês" }
+                      "exd4 Bc4": { "name": "Gambito Escocês", "en": "Scotch Gambit" }
                     }
                   },
                   "Nc3": {
-                    "name": "Abertura dos Três Cavalos",
+                    "name": "Abertura dos Três Cavalos", "en": "Three Knights Opening",
                     "variants": {
                       "Nf6": {
-                        "name": "Abertura dos Quatro Cavalos",
+                        "name": "Abertura dos Quatro Cavalos", "en": "Four Knights Game",
                         "variants": {
                           "Nxe5": {
-                            "name": "*: Gambito Halloween",
+                            "name": "*: Gambito Halloween", "en": "*: Halloween Gambit",
                             "variants": {
-                              "Nxe5 d4": { "name": "Gambito Halloween" }
+                              "Nxe5 d4": { "name": "Gambito Halloween", "en": "Halloween Gambit" }
                             }
                           },
-                          "Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7": { "name": "Quatro Cavalos: Variante Espanhola" }
+                          "Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7": { "name": "Quatro Cavalos: Variante Espanhola", "en": "Four Knights: Spanish Variation" }
                         }
                       }
                     }
                   },
-                  "c3": { "name": "Abertura Ponziani" },
-                  "g3": { "name": "Abertura Konstantinopolsky" }
+                  "c3": { "name": "Abertura Ponziani", "en": "Ponziani Opening" },
+                  "g3": { "name": "Abertura Konstantinopolsky", "en": "Konstantinopolsky Opening" }
                 }
               },
               "Nf6": {
-                "name": "Defesa Petrov (Russa)",
+                "name": "Defesa Petrov (Russa)", "en": "Petrov's (Russian) Defense",
                 "variants": {
-                  "Nxe5 Nc6": { "name": "Gambito Stafford" },
-                  "Nxe5 d6 Nxf7": { "name": "Gambito Cochrane" },
-                  "Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6": { "name": "Defesa Petrov: Linha Principal" }
+                  "Nxe5 Nc6": { "name": "Gambito Stafford", "en": "Stafford Gambit" },
+                  "Nxe5 d6 Nxf7": { "name": "Gambito Cochrane", "en": "Cochrane Gambit" },
+                  "Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6": { "name": "Defesa Petrov: Linha Principal", "en": "Petrov's Defense: Main Line" }
                 }
               },
               "d6": {
-                "name": "Defesa Philidor",
+                "name": "Defesa Philidor", "en": "Philidor Defense",
                 "variants": {
-                  "d4 Nf6 Nc3 Nbd7 Bc4 Be7": { "name": "Philidor: Variante Hanham" }
+                  "d4 Nf6 Nc3 Nbd7 Bc4 Be7": { "name": "Philidor: Variante Hanham", "en": "Philidor: Hanham Variation" }
                 }
               },
-              "d5": { "name": "Gambito do Elefante" },
-              "f5": { "name": "Gambito Letão" }
+              "d5": { "name": "Gambito do Elefante", "en": "Elephant Gambit" },
+              "f5": { "name": "Gambito Letão", "en": "Latvian Gambit" }
             }
           },
           "f4": {
-            "name": "Gambito do Rei",
+            "name": "Gambito do Rei", "en": "King's Gambit",
             "variants": {
-              "Bc5": { "name": "*: Defesa Clássica" },
+              "Bc5": { "name": "*: Defesa Clássica", "en": "*: Classical Defense" },
               "exf4 Nf3": {
-                "name": "* Aceito",
+                "name": "* Aceito", "en": "* Accepted",
                 "variants": {
-                  "g5 h4": { "name": "Gambito do Rei: Gambito Kieseritzky" },
+                  "g5 h4": { "name": "Gambito do Rei: Gambito Kieseritzky", "en": "King's Gambit: Kieseritzky Gambit" },
                   "g5 Bc4": {
-                    "name": "Gambito do Rei: Gambito Muzio",
+                    "name": "Gambito do Rei: Gambito Muzio", "en": "King's Gambit: Muzio Gambit",
                     "variants": {
-                      "g4 O-O": { "name": "*" }
+                      "g4 O-O": { "name": "*", "en": "*" }
                     }
                   }
                 }
               },
-              "exf4 Bc4": { "name": "*: Gambito do Bispo" }
+              "exf4 Bc4": { "name": "*: Gambito do Bispo", "en": "*: Bishop's Gambit" }
             }
           },
           "Nc3": {
-            "name": "Abertura Vienense",
+            "name": "Abertura Vienense", "en": "Vienna Game",
             "variants": {
-              "Nc6 Bc4": { "name": "Vienense: Variante Clássica" },
+              "Nc6 Bc4": { "name": "Vienense: Variante Clássica", "en": "Vienna: Classical Variation" },
               "Nf6 Bc4": {
-                "name": "Vienense: Variante Mieses",
+                "name": "Vienense: Variante Mieses", "en": "Vienna: Mieses Variation",
                 "variants": {
-                  "Nxe4": { "name": "Vienense: Variante Frankenstein-Drácula" }
+                  "Nxe4": { "name": "Vienense: Variante Frankenstein-Drácula", "en": "Vienna: Frankenstein-Dracula Variation" }
                 }
               },
-              "Nf6 f4": { "name": "Vienense: Gambito Vienense" }
+              "Nf6 f4": { "name": "Vienense: Gambito Vienense", "en": "Vienna: Vienna Gambit" }
             }
           },
           "Bc4": {
-            "name": "Abertura do Bispo",
+            "name": "Abertura do Bispo", "en": "Bishop's Opening",
             "variants": {
-              "Nc6 Qh5 Nf6 Qxf7#": { "name": "Mate do Pastor", "theory": false }
+              "Nc6 Qh5 Nf6 Qxf7#": { "name": "Mate do Pastor", "en": "Scholar's Mate", "theory": false }
             }
           },
-          "d3": { "name": "Abertura Leonardis" },
+          "d3": { "name": "Abertura Leonardis", "en": "Leonardis Opening" },
           "Ke2": {
-            "name": "Bongcloud",
+            "name": "Bongcloud", "en": "Bongcloud",
             "theory": false,
             "variants": {
-              "Ke7": { "name": "* Duplo" }
+              "Ke7": { "name": "* Duplo", "en": "Double *" }
             }
           },
-          "Qh5": { "name": "Ataque Wayward Queen", "theory": false },
-          "Bb5": { "name": "Abertura Portuguesa" },
+          "Qh5": { "name": "Ataque Wayward Queen", "en": "Wayward Queen Attack", "theory": false },
+          "Bb5": { "name": "Abertura Portuguesa", "en": "Portuguese Opening" },
           "d4 exd4": {
-            "name": "Abertura do Centro",
+            "name": "Abertura do Centro", "en": "Center Game",
             "variants": {
-              "c3": { "name": "Gambito Dinamarquês" },
-              "Nf3": { "name": "Gambito Escocês: Variante Napoleão" }
+              "c3": { "name": "Gambito Dinamarquês", "en": "Danish Gambit" },
+              "Nf3": { "name": "Gambito Escocês: Variante Napoleão", "en": "Scotch Gambit: Napoleon Variation" }
             }
           }
         }
       },
       "c5": {
-        "name": "Defesa Siciliana",
+        "name": "Defesa Siciliana", "en": "Sicilian Defense",
         "variants": {
           "Nf3": {
-            "name": "Siciliana: 2.Cf3",
+            "name": "Siciliana: 2.Cf3", "en": "Sicilian: 2.Nf3",
             "variants": {
-              "g6": { "name": "Siciliana: Dragão Hiperacelerado" },
-              "a6": { "name": "Siciliana: Defesa O’Kelly" },
-              "Nc6 Bb5": { "name": "Siciliana: Ataque Rossolimo" },
-              "d6 Bb5+": { "name": "Siciliana: Variante Moscou" },
+              "g6": { "name": "Siciliana: Dragão Hiperacelerado", "en": "Sicilian: Hyperaccelerated Dragon" },
+              "a6": { "name": "Siciliana: Defesa O’Kelly", "en": "Sicilian: O'Kelly Defense" },
+              "Nc6 Bb5": { "name": "Siciliana: Ataque Rossolimo", "en": "Sicilian: Rossolimo Attack" },
+              "d6 Bb5+": { "name": "Siciliana: Variante Moscou", "en": "Sicilian: Moscow Variation" },
               "e6 d4 cxd4 Nxd4 Nc6": {
-                "name": "Siciliana Taimanov",
+                "name": "Siciliana Taimanov", "en": "Sicilian Taimanov",
                 "variants": {
-                  "Nc3 Qc7": { "name": "*: Variante Principal" }
+                  "Nc3 Qc7": { "name": "*: Variante Principal", "en": "*: Main Line" }
                 }
               },
-              "e6 d4 cxd4 Nxd4 a6": { "name": "Siciliana Kan" },
-              "Nc6 d4 cxd4 Nxd4 g6": { "name": "Siciliana: Dragão Acelerado" },
-              "Nc6 d4 cxd4 Nxd4 e5": { "name": "Siciliana: Variante Kalashnikov" },
-              "d6 d4 cxd4 Nxd4 Nf6 Nc3 a6": { "name": "Siciliana Najdorf" },
-              "d6 d4 cxd4 Nxd4 Nf6 Nc3 g6": { "name": "Siciliana Dragão" },
-              "d6 d4 cxd4 Nxd4 Nf6 Nc3 e6": { "name": "Siciliana Scheveningen" },
-              "Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5": { "name": "Siciliana Sveshnikov" },
-              "Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6": { "name": "Siciliana: Quatro Cavalos" },
-              "d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6": { "name": "Siciliana: Defesa Clássica" }
+              "e6 d4 cxd4 Nxd4 a6": { "name": "Siciliana Kan", "en": "Sicilian Kan" },
+              "Nc6 d4 cxd4 Nxd4 g6": { "name": "Siciliana: Dragão Acelerado", "en": "Sicilian: Accelerated Dragon" },
+              "Nc6 d4 cxd4 Nxd4 e5": { "name": "Siciliana: Variante Kalashnikov", "en": "Sicilian: Kalashnikov Variation" },
+              "d6 d4 cxd4 Nxd4 Nf6 Nc3 a6": { "name": "Siciliana Najdorf", "en": "Sicilian Najdorf" },
+              "d6 d4 cxd4 Nxd4 Nf6 Nc3 g6": { "name": "Siciliana Dragão", "en": "Sicilian Dragon" },
+              "d6 d4 cxd4 Nxd4 Nf6 Nc3 e6": { "name": "Siciliana Scheveningen", "en": "Sicilian Scheveningen" },
+              "Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5": { "name": "Siciliana Sveshnikov", "en": "Sicilian Sveshnikov" },
+              "Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e6": { "name": "Siciliana: Quatro Cavalos", "en": "Sicilian: Four Knights" },
+              "d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6": { "name": "Siciliana: Defesa Clássica", "en": "Sicilian: Classical Defense" }
             }
           },
-          "c3": { "name": "Siciliana Alapin" },
+          "c3": { "name": "Siciliana Alapin", "en": "Sicilian Alapin" },
           "Nc3": {
-            "name": "Siciliana Fechada",
+            "name": "Siciliana Fechada", "en": "Closed Sicilian",
             "variants": {
-              "Nc6 g3": { "name": "*: Variante Clássica" },
-              "d6 f4": { "name": "*: Ataque Grand Prix" }
+              "Nc6 g3": { "name": "*: Variante Clássica", "en": "*: Classical Variation" },
+              "d6 f4": { "name": "*: Ataque Grand Prix", "en": "*: Grand Prix Attack" }
             }
           },
-          "f4": { "name": "Siciliana: Ataque Grand Prix" },
-          "Bc4": { "name": "Siciliana: Ataque Bowdler" },
-          "d4 cxd4 c3": { "name": "Gambito Smith-Morra" }
+          "f4": { "name": "Siciliana: Ataque Grand Prix", "en": "Sicilian: Grand Prix Attack" },
+          "Bc4": { "name": "Siciliana: Ataque Bowdler", "en": "Sicilian: Bowdler Attack" },
+          "d4 cxd4 c3": { "name": "Gambito Smith-Morra", "en": "Smith-Morra Gambit" }
         }
       },
       "e6": {
-        "name": "Defesa Francesa",
+        "name": "Defesa Francesa", "en": "French Defense",
         "variants": {
           "d4 d5": {
-            "name": "*: Linha Principal",
+            "name": "*: Linha Principal", "en": "*: Main Line",
             "variants": {
-              "e5": { "name": "Defesa Francesa: Variante do Avanço" },
+              "e5": { "name": "Defesa Francesa: Variante do Avanço", "en": "French Defense: Advance Variation" },
               "Nd2": {
-                "name": "Defesa Francesa Tarrasch",
+                "name": "Defesa Francesa Tarrasch", "en": "French Defense: Tarrasch",
                 "variants": {
-                  "Nf6 e5": { "name": "*: Variante do Avanço" }
+                  "Nf6 e5": { "name": "*: Variante do Avanço", "en": "*: Advance Variation" }
                 }
               },
               "Nc3 Bb4": {
-                "name": "Defesa Francesa Winawer",
+                "name": "Defesa Francesa Winawer", "en": "French Defense: Winawer",
                 "variants": {
-                  "e5": { "name": "*: Variante do Avanço" }
+                  "e5": { "name": "*: Variante do Avanço", "en": "*: Advance Variation" }
                 }
               },
-              "Nc3 Nf6": { "name": "Defesa Francesa Clássica" },
+              "Nc3 Nf6": { "name": "Defesa Francesa Clássica", "en": "French Defense: Classical" },
               "exd5 exd5": {
-                "name": "Defesa Francesa: Variante da Troca",
+                "name": "Defesa Francesa: Variante da Troca", "en": "French Defense: Exchange Variation",
                 "variants": {
-                  "c4": { "name": "* com c4" }
+                  "c4": { "name": "* com c4", "en": "* with c4" }
                 }
               }
             }
@@ -243,237 +243,237 @@
         }
       },
       "c6": {
-        "name": "Defesa Caro-Kann",
+        "name": "Defesa Caro-Kann", "en": "Caro-Kann Defense",
         "variants": {
-          "Bc4": { "name": "*: Ataque Hillbilly" },
+          "Bc4": { "name": "*: Ataque Hillbilly", "en": "*: Hillbilly Attack" },
           "d4 d5": {
-            "name": "*: Linha Principal",
+            "name": "*: Linha Principal", "en": "*: Main Line",
             "variants": {
-              "e5 Bf5": { "name": "Defesa Caro-Kann: Variante do Avanço" },
+              "e5 Bf5": { "name": "Defesa Caro-Kann: Variante do Avanço", "en": "Caro-Kann: Advance Variation" },
               "exd5 cxd5": {
-                "name": "Defesa Caro-Kann: Variante da Troca",
+                "name": "Defesa Caro-Kann: Variante da Troca", "en": "Caro-Kann: Exchange Variation",
                 "variants": {
-                  "c4": { "name": "Defesa Caro-Kann: Ataque Panov-Botvinnik" }
+                  "c4": { "name": "Defesa Caro-Kann: Ataque Panov-Botvinnik", "en": "Caro-Kann: Panov-Botvinnik Attack" }
                 }
               },
               "Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6": {
-                "name": "Defesa Caro-Kann Clássica",
+                "name": "Defesa Caro-Kann Clássica", "en": "Caro-Kann: Classical",
                 "variants": {
-                  "h4": { "name": "Defesa Caro-Kann: Ataque Clássico" }
+                  "h4": { "name": "Defesa Caro-Kann: Ataque Clássico", "en": "Caro-Kann: Classical Attack" }
                 }
               },
-              "Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7": { "name": "Defesa Caro-Kann: Gambito Alien" },
-              "Nd2 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7": { "name": "Defesa Caro-Kann: Gambito Alien (Variante Nd2)" }
+              "Nc3 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7": { "name": "Defesa Caro-Kann: Gambito Alien", "en": "Caro-Kann: Alien Gambit" },
+              "Nd2 dxe4 Nxe4 Nf6 Ng5 h6 Nxf7": { "name": "Defesa Caro-Kann: Gambito Alien (Variante Nd2)", "en": "Caro-Kann: Alien Gambit (Nd2 Variation)" }
             }
           }
         }
       },
       "d5": {
-        "name": "Defesa Escandinava",
+        "name": "Defesa Escandinava", "en": "Scandinavian Defense",
         "variants": {
           "Nf3": {
-            "name": "Gambito Tennison",
+            "name": "Gambito Tennison", "en": "Tennison Gambit",
             "variants": {
-              "dxe4 Ng5 Nf6 d3 exd3 Bxd3 h6 Nxf7 Kxf7 Bg6+ Kxg6 Qxd8": { "name": "Abertura do Míssil Balístico Intercontinental" }
+              "dxe4 Ng5 Nf6 d3 exd3 Bxd3 h6 Nxf7 Kxf7 Bg6+ Kxg6 Qxd8": { "name": "Abertura do Míssil Balístico Intercontinental", "en": "Intercontinental Ballistic Missile Opening" }
             }
           },
           "exd5 Nf6": {
-            "name": "* Moderna",
+            "name": "* Moderna", "en": "Modern *",
             "variants": {
-              "c4": { "name": "Defesa Escandinava: Gambito Icelandic" }
+              "c4": { "name": "Defesa Escandinava: Gambito Icelandic", "en": "Scandinavian: Icelandic Gambit" }
             }
           },
           "exd5 Qxd5 Nc3 Qa5": {
-            "name": "*: Linha Principal",
+            "name": "*: Linha Principal", "en": "*: Main Line",
             "variants": {
-              "d4": { "name": "Defesa Escandinava: Variante Moderna" }
+              "d4": { "name": "Defesa Escandinava: Variante Moderna", "en": "Scandinavian: Modern Variation" }
             }
           }
         }
       },
       "Nf6": {
-        "name": "Defesa Alekhine",
+        "name": "Defesa Alekhine", "en": "Alekhine's Defense",
         "variants": {
-          "e5 Nd5 d4 d6": { "name": "*: Linha Principal" },
-          "e5 Nd5 c4 Nb6 d4": { "name": "*: Ataque dos Quatro Peões" }
+          "e5 Nd5 d4 d6": { "name": "*: Linha Principal", "en": "*: Main Line" },
+          "e5 Nd5 c4 Nb6 d4": { "name": "*: Ataque dos Quatro Peões", "en": "*: Four Pawns Attack" }
         }
       },
       "d6": {
-        "name": "Defesa Pirc",
+        "name": "Defesa Pirc", "en": "Pirc Defense",
         "variants": {
           "d4 Nf6 Nc3 g6": {
-            "name": "*: Linha Principal",
+            "name": "*: Linha Principal", "en": "*: Main Line",
             "variants": {
-              "f4": { "name": "Defesa Pirc: Ataque Austríaco" },
-              "Be3": { "name": "Defesa Pirc: Sistema 150" }
+              "f4": { "name": "Defesa Pirc: Ataque Austríaco", "en": "Pirc Defense: Austrian Attack" },
+              "Be3": { "name": "Defesa Pirc: Sistema 150", "en": "Pirc Defense: 150 Attack" }
             }
           }
         }
       },
       "g6": {
-        "name": "Defesa Moderna",
+        "name": "Defesa Moderna", "en": "Modern Defense",
         "variants": {
-          "d4 Bg7 Nc3 d6": { "name": "*: Variante Clássica" }
+          "d4 Bg7 Nc3 d6": { "name": "*: Variante Clássica", "en": "*: Classical Variation" }
         }
       },
-      "b6": { "name": "Defesa Owen" },
-      "f6": { "name": "Defesa Barnes" },
-      "Nc6": { "name": "Defesa Nimzowitsch" }
+      "b6": { "name": "Defesa Owen", "en": "Owen's Defense" },
+      "f6": { "name": "Defesa Barnes", "en": "Barnes Defense" },
+      "Nc6": { "name": "Defesa Nimzowitsch", "en": "Nimzowitsch Defense" }
     }
   },
   "d4": {
-    "name": "Abertura do Peão da Dama",
+    "name": "Abertura do Peão da Dama", "en": "Queen's Pawn Opening",
     "variants": {
       "d5": {
-        "name": "Jogo do Peão da Dama",
+        "name": "Jogo do Peão da Dama", "en": "Queen's Pawn Game",
         "variants": {
           "c4": {
-            "name": "Gambito da Dama",
+            "name": "Gambito da Dama", "en": "Queen's Gambit",
             "variants": {
               "e6": {
-                "name": "* Recusado",
+                "name": "* Recusado", "en": "* Declined",
                 "variants": {
-                  "Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7": { "name": "*: Ortodoxa" }
+                  "Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7": { "name": "*: Ortodoxa", "en": "*: Orthodox" }
                 }
               },
-              "dxc4": { "name": "* Aceito" },
+              "dxc4": { "name": "* Aceito", "en": "* Accepted" },
               "c6": {
-                "name": "Defesa Eslava",
+                "name": "Defesa Eslava", "en": "Slav Defense",
                 "variants": {
-                  "Nf3 Nf6 Nc3 e6": { "name": "Defesa Semi-Eslava" }
+                  "Nf3 Nf6 Nc3 e6": { "name": "Defesa Semi-Eslava", "en": "Semi-Slav Defense" }
                 }
               },
               "e5": {
-                "name": "Contragambito Albin",
+                "name": "Contragambito Albin", "en": "Albin Countergambit",
                 "variants": {
-                  "dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2 fxg1=N+": { "name": "*: Armadilha de Lasker" }
+                  "dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2 fxg1=N+": { "name": "*: Armadilha de Lasker", "en": "*: Lasker Trap" }
                 }
               }
             }
           },
-          "Nf3": { "name": "*: 2.Cf3" },
-          "Bf4": { "name": "Sistema Londres" },
+          "Nf3": { "name": "*: 2.Cf3", "en": "*: 2.Nf3" },
+          "Bf4": { "name": "Sistema Londres", "en": "London System" },
           "e4": {
-            "name": "Gambito Blackmar-Diemer",
+            "name": "Gambito Blackmar-Diemer", "en": "Blackmar-Diemer Gambit",
             "variants": {
-              "dxe4 Nc3 Nf6 f3": { "name": "*: Linha Principal" }
+              "dxe4 Nc3 Nf6 f3": { "name": "*: Linha Principal", "en": "*: Main Line" }
             }
           }
         }
       },
       "Nf6": {
-        "name": "Defesa Índia",
+        "name": "Defesa Índia", "en": "Indian Defense",
         "variants": {
-          "Bf4": { "name": "Sistema Londres" },
-          "Bg5": { "name": "Ataque Trompowsky" },
+          "Bf4": { "name": "Sistema Londres", "en": "London System" },
+          "Bg5": { "name": "Ataque Trompowsky", "en": "Trompowsky Attack" },
           "c4 g6": {
-            "name": "* do Rei",
+            "name": "* do Rei", "en": "King's *",
             "variants": {
-              "Nc3 d5": { "name": "Defesa Grünfeld" },
-              "Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5": { "name": "Índia do Rei: Variante Clássica" }
+              "Nc3 d5": { "name": "Defesa Grünfeld", "en": "Grünfeld Defense" },
+              "Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5": { "name": "Índia do Rei: Variante Clássica", "en": "King's Indian: Classical Variation" }
             }
           },
-          "Nf3 g6": { "name": "Índia do Rei: 2.Cf3" },
-          "c4 e5": { "name": "Gambito Budapeste" },
-          "Nf3 e6 Bf4": { "name": "Sistema Londres" },
-          "c4 e6 g3": { "name": "Abertura Catalã" },
+          "Nf3 g6": { "name": "Índia do Rei: 2.Cf3", "en": "King's Indian: 2.Nf3" },
+          "c4 e5": { "name": "Gambito Budapeste", "en": "Budapest Gambit" },
+          "Nf3 e6 Bf4": { "name": "Sistema Londres", "en": "London System" },
+          "c4 e6 g3": { "name": "Abertura Catalã", "en": "Catalan Opening" },
           "c4 c5 d5": {
-            "name": "Defesa Benoni",
+            "name": "Defesa Benoni", "en": "Benoni Defense",
             "variants": {
-              "b5": { "name": "Gambito Benko" }
+              "b5": { "name": "Gambito Benko", "en": "Benko Gambit" }
             }
           },
-          "Nc3 d5 Bf4": { "name": "Sistema Jobava Londres" },
-          "c4 e6 Nc3 Bb4": { "name": "Defesa Nimzo-Índia" },
-          "c4 e6 Nf3 b6": { "name": "* da Dama" }
+          "Nc3 d5 Bf4": { "name": "Sistema Jobava Londres", "en": "Jobava London System" },
+          "c4 e6 Nc3 Bb4": { "name": "Defesa Nimzo-Índia", "en": "Nimzo-Indian Defense" },
+          "c4 e6 Nf3 b6": { "name": "* da Dama", "en": "Queen's *" }
         }
       },
-      "f5": { "name": "Defesa Holandesa" },
-      "e6": { "name": "Defesa Francesa (Peão da Dama)" },
-      "d6": { "name": "Defesa Antiindiana" },
+      "f5": { "name": "Defesa Holandesa", "en": "Dutch Defense" },
+      "e6": { "name": "Defesa Francesa (Peão da Dama)", "en": "French Defense (Queen's Pawn)" },
+      "d6": { "name": "Defesa Antiindiana", "en": "Anti-Indian Defense" },
       "e5": {
-        "name": "Gambito Englund",
+        "name": "Gambito Englund", "en": "Englund Gambit",
         "variants": {
-          "dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+": { "name": "*: Armadilha" }
+          "dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+": { "name": "*: Armadilha", "en": "*: Trap" }
         }
       }
     }
   },
   "c4": {
-    "name": "Abertura Inglesa",
+    "name": "Abertura Inglesa", "en": "English Opening",
     "variants": {
       "e5": {
-        "name": "Inglesa: Siciliana Invertida",
+        "name": "Inglesa: Siciliana Invertida", "en": "English: Reversed Sicilian",
         "variants": {
-          "Nc3 Nf6 Nf3 Nc6 g3": { "name": "Inglesa: Quatro Cavalos" },
-          "Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2": { "name": "Inglesa: Dragão Invertido" }
+          "Nc3 Nf6 Nf3 Nc6 g3": { "name": "Inglesa: Quatro Cavalos", "en": "English: Four Knights" },
+          "Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2": { "name": "Inglesa: Dragão Invertido", "en": "English: Reversed Dragon" }
         }
       },
       "c5": {
-        "name": "Inglesa Simétrica",
+        "name": "Inglesa Simétrica", "en": "Symmetrical English",
         "variants": {
-          "Nc3 Nc6 g3 g6 Bg2 Bg7": { "name": "*: Variante Duplo Fianqueto" }
+          "Nc3 Nc6 g3 g6 Bg2 Bg7": { "name": "*: Variante Duplo Fianqueto", "en": "*: Double Fianchetto Variation" }
         }
       },
-      "Nf6": { "name": "Inglesa: Defesa Anglo-Índia" },
-      "f5": { "name": "Inglesa: Defesa Holandesa" },
-      "g6": { "name": "Inglesa: Defesa Moderna" },
-      "e6 Nf3 d5 g3 Nf6 Bg2": { "name": "Inglesa: Neo-Catalã" }
+      "Nf6": { "name": "Inglesa: Defesa Anglo-Índia", "en": "English: Anglo-Indian Defense" },
+      "f5": { "name": "Inglesa: Defesa Holandesa", "en": "English: Dutch Defense" },
+      "g6": { "name": "Inglesa: Defesa Moderna", "en": "English: Modern Defense" },
+      "e6 Nf3 d5 g3 Nf6 Bg2": { "name": "Inglesa: Neo-Catalã", "en": "English: Neo-Catalan" }
     }
   },
   "Nf3": {
-    "name": "Abertura Réti",
+    "name": "Abertura Réti", "en": "Réti Opening",
     "variants": {
       "d5": {
-        "name": "Réti: Linha Principal",
+        "name": "Réti: Linha Principal", "en": "Réti: Main Line",
         "variants": {
           "c4": {
-            "name": "Réti: Gambito da Dama Invertido",
+            "name": "Réti: Gambito da Dama Invertido", "en": "Réti: Reversed Queen's Gambit",
             "variants": {
-              "d4": { "name": "Réti: Avanço d4" }
+              "d4": { "name": "Réti: Avanço d4", "en": "Réti: d4 Advance" }
             }
           },
-          "g3": { "name": "Réti: Ataque Índia do Rei (g3)" }
+          "g3": { "name": "Réti: Ataque Índia do Rei (g3)", "en": "Réti: King's Indian Attack (g3)" }
         }
       },
-      "c5": { "name": "Réti: Variante Siciliana" },
-      "Nf6 g3": { "name": "Réti: Ataque Índia do Rei" }
+      "c5": { "name": "Réti: Variante Siciliana", "en": "Réti: Sicilian Variation" },
+      "Nf6 g3": { "name": "Réti: Ataque Índia do Rei", "en": "Réti: King's Indian Attack" }
     }
   },
   "b3": {
-    "name": "Abertura Larsen",
+    "name": "Abertura Larsen", "en": "Larsen's Opening",
     "variants": {
-      "e5 Bb2 Nc6 e3": { "name": "*: Linha Principal" }
+      "e5 Bb2 Nc6 e3": { "name": "*: Linha Principal", "en": "*: Main Line" }
     }
   },
   "f4": {
-    "name": "Abertura Bird",
+    "name": "Abertura Bird", "en": "Bird's Opening",
     "variants": {
-      "e5": { "name": "Gambito From" },
-      "d5 Nf3 Nf6 e3": { "name": "*: Linha Principal" }
+      "e5": { "name": "Gambito From", "en": "From's Gambit" },
+      "d5 Nf3 Nf6 e3": { "name": "*: Linha Principal", "en": "*: Main Line" }
     }
   },
-  "g3": { "name": "Abertura Benko" },
-  "b4": { "name": "Abertura Polonesa" },
+  "g3": { "name": "Abertura Benko", "en": "Benko's Opening" },
+  "b4": { "name": "Abertura Polonesa", "en": "Polish Opening" },
   "e3": {
-    "name": "Abertura Van't Kruijs",
+    "name": "Abertura Van't Kruijs", "en": "Van't Kruijs Opening",
     "variants": {
-      "e5 d3 d5 Ne2 Nc6 Nd2 Nf6 Ng3": { "name": "Abertura da Vaca", "theory": false }
+      "e5 d3 d5 Ne2 Nc6 Nd2 Nf6 Ng3": { "name": "Abertura da Vaca", "en": "Cow Opening", "theory": false }
     }
   },
-  "Nc3": { "name": "Abertura Dunst" },
-  "g4": { "name": "Abertura Grob" },
-  "a3": { "name": "Abertura Anderssen" },
-  "h3": { "name": "Abertura Clemenz" },
-  "Nh3": { "name": "Abertura Amar" },
-  "Na3": { "name": "Abertura Durkin" },
+  "Nc3": { "name": "Abertura Dunst", "en": "Dunst Opening" },
+  "g4": { "name": "Abertura Grob", "en": "Grob's Attack" },
+  "a3": { "name": "Abertura Anderssen", "en": "Anderssen's Opening" },
+  "h3": { "name": "Abertura Clemenz", "en": "Clemenz Opening" },
+  "Nh3": { "name": "Abertura Amar", "en": "Amar Opening" },
+  "Na3": { "name": "Abertura Durkin", "en": "Durkin Opening" },
   "f3": {
-    "name": "Abertura Barnes",
+    "name": "Abertura Barnes", "en": "Barnes Opening",
     "variants": {
-      "e5 Kf2": { "name": "Abertura Hammerschlag", "theory": false },
-      "e5 g4 Qh4#": { "name": "Mate do Louco", "theory": false }
+      "e5 Kf2": { "name": "Abertura Hammerschlag", "en": "Hammerschlag Opening", "theory": false },
+      "e5 g4 Qh4#": { "name": "Mate do Louco", "en": "Fool's Mate", "theory": false }
     }
   },
-  "h4": { "name": "Abertura Desprez" },
-  "a4 e5 h4": { "name": "Abertura do Caranguejo", "theory": false }
+  "h4": { "name": "Abertura Desprez", "en": "Desprez Opening" },
+  "a4 e5 h4": { "name": "Abertura do Caranguejo", "en": "Crab Opening", "theory": false }
 }

@@ -37,6 +37,10 @@
 .prog i { display: block; height: 100%; background: var(--accent); transition: width .2s; }
 .prog-t { color: var(--ink-faint); font-size: 12px; margin-top: -8px; }
 .acc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acc.one { grid-template-columns: 1fr; }
+.rv-bar { flex: none; border-top: 1px solid var(--line); background: var(--panel); }
+.rv-bar .rv-nav { padding: 10px 14px 0; }
+.rv-bar .nav { padding: 8px 14px 10px; }
 .acc-c { background: #f2eee5; color: #2b241c; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; }
 .acc-c.dark { background: #26211c; color: #f2eee5; }
 .acc-c span { font-size: 12px; font-weight: 700; opacity: .75; }

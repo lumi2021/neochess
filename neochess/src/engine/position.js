@@ -7,6 +7,8 @@ var CAP = C.CAP, DPP = C.DPP, EP = C.EP, CASTLE = C.CASTLE;
 var FILES = C.FILES, LETTER = C.LETTER, MAXSTACK = C.MAXSTACK;
 var KNIGHT = C.KNIGHT, KING = C.KING, RAYS = C.RAYS, CASMASK = C.CASMASK, Z = C.Z;
 var sqName = C.sqName, sqFromName = C.sqFromName, enc = C.enc;
+/* erro com código: quem mostra a mensagem é a interface, no idioma escolhido */
+function fail(code, arg) { var e = new Error(code); e.args = [arg]; return e; }
 var ZP1 = Z.P1, ZP2 = Z.P2, ZC1 = Z.C1, ZC2 = Z.C2, ZE1 = Z.E1, ZE2 = Z.E2, ZT1 = Z.T1, ZT2 = Z.T2;
 
 function Position() {
@@ -23,22 +25,22 @@ function Position() {
 
 Position.fromFen = function (fen) {
   var p = new Position(), parts = String(fen).trim().split(/\s+/), i, f, ch;
-  if (parts.length < 2) throw new Error('FEN incompleto');
+  if (parts.length < 2) throw fail('fen.incomplete');
   var rows = parts[0].split('/');
-  if (rows.length !== 8) throw new Error('FEN deve ter 8 fileiras');
+  if (rows.length !== 8) throw fail('fen.ranks');
   for (var r = 0; r < 8; r++) {
     f = 0;
     for (i = 0; i < rows[r].length; i++) {
       ch = rows[r][i];
       if (ch >= '1' && ch <= '8') { f += +ch; continue; }
       var t = 'pnbrqk'.indexOf(ch.toLowerCase()) + 1;
-      if (t <= 0 || f > 7) throw new Error('Peça inválida no FEN: ' + ch);
+      if (t <= 0 || f > 7) throw fail('fen.piece', ch);
       p.board[(7 - r) * 8 + f] = t | ((ch === ch.toLowerCase() ? 1 : 0) << 3);
       f++;
     }
-    if (f !== 8) throw new Error('Fileira ' + (8 - r) + ' do FEN não tem 8 casas');
+    if (f !== 8) throw fail('fen.rank', 8 - r);
   }
-  if (parts[1] !== 'w' && parts[1] !== 'b') throw new Error('Lado a jogar inválido');
+  if (parts[1] !== 'w' && parts[1] !== 'b') throw fail('fen.turn');
   p.turn = parts[1] === 'b' ? 1 : 0;
   var cs = parts[2] || '-';
   if (cs.indexOf('K') >= 0) p.castling |= 1;
@@ -49,7 +51,7 @@ Position.fromFen = function (fen) {
   for (s = 0; s < 64; s++) {
     if ((p.board[s] & 7) === K) { p.king[p.board[s] >> 3] = s; kc[p.board[s] >> 3]++; }
   }
-  if (kc[0] !== 1 || kc[1] !== 1) throw new Error('Cada lado precisa de exatamente um rei');
+  if (kc[0] !== 1 || kc[1] !== 1) throw fail('fen.kings');
   var b = p.board;
   if (b[4] !== K) p.castling &= ~3;
   if (b[60] !== (K | 8)) p.castling &= ~12;
@@ -63,7 +65,7 @@ Position.fromFen = function (fen) {
   }
   p.half = parseInt(parts[4], 10) || 0;
   p.full = parseInt(parts[5], 10) || 1;
-  if (p.isAttacked(p.king[p.turn ^ 1], p.turn)) throw new Error('Posição ilegal: o rei adversário está em xeque');
+  if (p.isAttacked(p.king[p.turn ^ 1], p.turn)) throw fail('fen.illegal');
   p.computeHash();
   p.keys[0] = p.key();
   return p;

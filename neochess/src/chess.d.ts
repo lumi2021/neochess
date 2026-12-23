@@ -48,7 +48,7 @@ declare const Chess: {
   VALUE: number[];
   sqName(s: number): string;
   Position: { fromFen(fen: string): ChessNS.Position };
-  Book: { name(sans: string[]): string | null; isBook(sans: string[]): boolean };
+  Book: { name(sans: string[], lang?: 'pt' | 'en'): string | null; isBook(sans: string[]): boolean };
   Explain: {
     threatsAgainst(pos: ChessNS.Position, color: number): ChessNS.Capture[];
     moveFacts(pos: ChessNS.Position, m: number): ChessNS.MoveFacts;
@@ -63,6 +63,10 @@ declare const Chess: {
     classify(inp: ChessNS.ClassifyInput): ChessNS.Verdict;
   };
   Report: { phases(startFen: string, moves: number[], bookPlies: number): { middle: number | null; end: number | null } };
+  Puzzle: {
+    inDanger(pos: ChessNS.Position): number[]; safe(pos: ChessNS.Position): number[]; pinned(pos: ChessNS.Position): number[];
+    mateMoves(pos: ChessNS.Position, n: number): number[]; bestDefense(pos: ChessNS.Position, n: number): number;
+  };
   Coach: {
     problem(inp: {
       pos: ChessNS.Position; move: number; bestMove: number; bestPv: number[]; replyPv: number[];

@@ -5,6 +5,7 @@ import * as coach from './app/coach';
 import { cfg } from './app/config';
 import { flipBoard, nav } from './app/game';
 import { S } from './app/state';
+import { t } from './i18n';
 import { useGame } from './app/store';
 import { Board } from './components/Board';
 import { EvalBar } from './components/EvalBar';
@@ -18,6 +19,10 @@ function useShortcuts() {
     function onKey(e: KeyboardEvent) {
       const tag = ((e.target as HTMLElement).tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (S.puzzle) {   // no puzzle, o histórico e a dica da partida ficam desligados
+        if (e.key === 'Escape') { if (board.promo) cancelPromo(); else clearSelection(); }
+        return;
+      }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { nav(S.view - 1); e.preventDefault(); }
       else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { nav(S.view + 1); e.preventDefault(); }
       else if (e.key === 'Home') { nav(0); e.preventDefault(); }
@@ -34,13 +39,13 @@ function useShortcuts() {
 function Rail() {
   useGame();
   return (
-    <nav className="rail" aria-label="Atalhos">
+    <nav className="rail" aria-label={t().app.shortcuts}>
       <div className="logo" aria-hidden="true"><Piece code={Chess.P} /></div>
-      <button className="rail-btn" title="Nova partida" aria-label="Nova partida" onClick={openNewGame}><Icon name="plus" /></button>
-      <button className="rail-btn" title="Girar tabuleiro (F)" aria-label="Girar tabuleiro" onClick={flipBoard}><Icon name="flip" /></button>
-      <button className="rail-btn" title="Som" aria-label="Som" aria-pressed={S.sound} onClick={() => setSound(!S.sound)}><Icon name={S.sound ? 'vol' : 'mute'} /></button>
+      <button className="rail-btn" title={t().app.newGame} aria-label={t().app.newGame} onClick={openNewGame}><Icon name="plus" /></button>
+      <button className="rail-btn" title={t().app.flipTitle} aria-label={t().app.flip} onClick={flipBoard}><Icon name="flip" /></button>
+      <button className="rail-btn" title={t().app.sound} aria-label={t().app.sound} aria-pressed={S.sound} onClick={() => setSound(!S.sound)}><Icon name={S.sound ? 'vol' : 'mute'} /></button>
       <span className="grow" />
-      <button className="rail-btn" title="Opções" aria-label="Opções" onClick={() => setTab('info')}><Icon name="gear" /></button>
+      <button className="rail-btn" title={t().app.options} aria-label={t().app.options} onClick={() => setTab('info')}><Icon name="gear" /></button>
     </nav>
   );
 }
@@ -54,7 +59,7 @@ export function App() {
       <div className="app" data-board={cfg.board}>
         <Rail />
         <main className="stage">
-          <section className="board-col" aria-label="Tabuleiro">
+          <section className="board-col" aria-label={t().app.board}>
             <div className="board-stack">
               <Player position="top" />
               <div className="board-row">

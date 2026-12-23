@@ -3,8 +3,10 @@ import { useState, type MouseEvent } from 'react';
 import { CLS } from '../app/cls';
 import { nav } from '../app/game';
 import { whiteScore } from '../app/live';
+import { isAnalyzed, reviewSide } from '../app/report';
 import { S } from '../app/state';
 import type { PhaseReport } from '../app/types';
+import { t } from '../i18n';
 
 const W = 300, H = 84;
 const WINDOW = 5;   // média móvel: últimos lances de cada lado
@@ -30,7 +32,7 @@ export function EvalGraph({ phases }: { phases: PhaseReport }) {
   const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
   const cx = (S.view / N * W).toFixed(1);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Gráfico da avaliação ao longo da partida" onClick={(e) => nav(plyAt(e))}>
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={t().review.evalGraph} onClick={(e) => nav(plyAt(e))}>
       <rect className="g-bg" width={W} height={H} />
       <path className="g-area" d={`${line} L${W} ${H} L0 ${H}Z`} />
       <line className="g-mid" x1="0" x2={W} y1={H / 2} y2={H / 2} />
@@ -38,7 +40,7 @@ export function EvalGraph({ phases }: { phases: PhaseReport }) {
       <path className="g-line" d={line} />
       {pts.map((p, k) => {
         const c = S.cls[k];
-        return c && ['blunder', 'mistake', 'miss', 'brilliant', 'great'].includes(c.cls)
+        return c && isAnalyzed(k) && ['blunder', 'mistake', 'miss', 'brilliant', 'great'].includes(c.cls)
           ? <circle key={k} cx={p[0].toFixed(1)} cy={p[1].toFixed(1)} r="2.6" fill={CLS[c.cls].color} /> : null;
       })}
       <line className="g-cur" x1={cx} x2={cx} y1="0" y2={H} />
@@ -61,7 +63,8 @@ export function AccuracyGraph({ phases }: { phases: PhaseReport }) {
   const [hover, setHover] = useState<number | null>(null);
   const N = S.plies.length;
   if (N < 1) return null;
-  const series = [rolling(0), rolling(1)];
+  const side = reviewSide(), colors = side < 0 ? [0, 1] : [side];
+  const series = colors.map(rolling);
   /* a escala começa um pouco abaixo do pior valor, senão as linhas ficam espremidas no topo */
   const lowest = Math.min(100, ...series.flat().filter((v): v is number => v !== null));
   const floor = Math.max(0, Math.min(60, Math.floor((lowest - 10) / 10) * 10));
@@ -76,22 +79,20 @@ export function AccuracyGraph({ phases }: { phases: PhaseReport }) {
   return (
     <figure className="accg">
       <figcaption>
-        <span className="ttl">Precisão ao longo da partida</span>
-        <span className="key"><i className="s0" />Brancas {pct(series[0][at])}</span>
-        <span className="key"><i className="s1" />Pretas {pct(series[1][at])}</span>
+        <span className="ttl">{t().review.accTitle}</span>
+        {colors.map((c, i) => <span key={c} className="key"><i className={'s' + c} />{c ? t().black : t().white} {pct(series[i][at])}</span>)}
       </figcaption>
       <div className="graph">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Gráfico da precisão de cada lado ao longo da partida"
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={t().review.accGraph}
           onClick={(e) => nav(plyAt(e))} onMouseMove={(e) => setHover(plyAt(e))} onMouseLeave={() => setHover(null)}>
           <rect className="g-bg" width={W} height={H} />
           {[floor, (floor + 100) / 2, 100].map((v) => <line key={v} className="g-grid" x1="0" x2={W} y1={y(v)} y2={y(v)} />)}
           <PhaseLines phases={phases} />
-          <path className="g-s s0" d={path(series[0])} />
-          <path className="g-s s1" d={path(series[1])} />
+          {colors.map((c, i) => <path key={c} className={'g-s s' + c} d={path(series[i])} />)}
           <line className="g-cur" x1={at / N * W} x2={at / N * W} y1="0" y2={H} />
         </svg>
       </div>
-      <div className="accg-foot">Escala de {floor} a 100%, média dos últimos {WINDOW} lances de cada lado · linhas tracejadas separam as fases</div>
+      <div className="accg-foot">{t().review.accFoot(floor, WINDOW)}</div>
     </figure>
   );
 }

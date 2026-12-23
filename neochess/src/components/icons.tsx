@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { CLS, type Glyph } from '../app/cls';
 import type { ClsName } from '../app/types';
+import { t } from '../i18n';
 
 const IC = {
   plus: <path d="M12 5v14M5 12h14" />,
@@ -8,6 +9,7 @@ const IC = {
   vol: <><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z" /><path d="M15.5 9a4.2 4.2 0 010 6M18.3 6.5a8 8 0 010 11" /></>,
   mute: <><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></>,
   gear: <><circle cx="12" cy="12" r="3" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" /></>,
+  puzzle: <path d="M4 8h4a2.5 2.5 0 115 0h5v5a2.5 2.5 0 110 5v2H4v-5a2.5 2.5 0 100-5z" />,
   list: <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />,
   first: <path d="M6 5v14M19 5l-9 7 9 7z" />,
   prev: <path d="M15 5l-7 7 7 7" />,
@@ -40,7 +42,7 @@ const GLYPHS: Record<Glyph, string> = {
 export function Badge({ cls }: { cls: ClsName }) {
   const c = CLS[cls];
   return (
-    <span className="bdg" style={{ '--c': c.color } as React.CSSProperties} title={c.label}>
+    <span className="bdg" style={{ '--c': c.color } as React.CSSProperties} title={t().cls[cls]}>
       {c.svg ? <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d={GLYPHS[c.svg]} /></svg> : c.sym}
     </span>
   );

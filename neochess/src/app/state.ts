@@ -1,6 +1,7 @@
 /* Estado da partida e da interface. */
+import type { Text } from '../i18n';
 import { storage, TCS } from './config';
-import type { Analysis, Arrow, Card, FeedItem, MoveClass, Ply, Retry, ReviewState, Tab, View } from './types';
+import type { Analysis, Arrow, Card, FeedItem, MoveClass, Ply, PuzzleState, Retry, ReviewState, Tab, View } from './types';
 
 export const idleReview = (): ReviewState => ({ state: 'idle', done: 0, total: 0, summary: null });
 
@@ -25,11 +26,14 @@ export const S = {
   hint: { level: 0, k: -1 },
   hintMark: null as number | null,
   review: idleReview(),
+  reviewSide: null as null | number,   // lances analisados na revisão: 0, 1, -1 (ambos) ou null (padrão)
+  momentFilter: 'all' as 'all' | 'good' | 'bad',
   retry: null as Retry | null,
+  puzzle: null as PuzzleState | null,
   arrowsExtra: [] as Arrow[],
   confirm: null as null | 'resign' | 'draw',
   tab: 'moves' as Tab,
-  result: null as null | { title: string; sub: string },
+  result: null as null | { title: Text; sub: Text },
   sound: storage.get('sound', true),
   showEval: storage.get('eval', true),
 };

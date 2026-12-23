@@ -11,4 +11,5 @@ import './engine/judge.js';
 import './engine/coach.js';
 import './engine/human.js';
 import './engine/report.js';
+import './engine/puzzle.js';
 import './engine/tasks.js';

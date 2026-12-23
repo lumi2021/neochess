@@ -1,9 +1,10 @@
 /* Revisão profunda da partida (vários workers em paralelo) e modo "tentar de novo". */
+import { loc, t, type Text } from '../i18n';
 import { animate, resetBoard, setController, show, toast } from './board-model';
-import { CLS } from './cls';
 import { cfg, REVIEW_PRESETS } from './config';
 import { createWorker, poolSize, type EngineWorker } from './engine-client';
 import { gameController, nav, refresh } from './game';
+import { whoOf } from './coach-text';
 import { makeClass, positionAt, stopLive } from './live';
 import { buildMoments, buildPhases } from './report';
 import { sfx } from './sound';
@@ -70,7 +71,8 @@ function finalize() {
   S.review = { state: 'done', done: S.review.total, total: S.review.total,
                summary: { acc: [avg(acc[0]), avg(acc[1])], counts, phases, moments: buildMoments(phases) } };
   pool = [];
-  S.tab = 'review';
+  if (!S.puzzle) S.tab = 'review';
+  S.card = null;   // o último recado do treinador é da partida, não da revisão
   refresh();
   sfx('good');
 }
@@ -86,7 +88,7 @@ export function showReviewBest(k: number) {
 export function jump(dir: 1 | -1, moments: Moment[]) {
   const list = dir > 0 ? moments.filter((m) => m.k > S.view) : moments.filter((m) => m.k < S.view).reverse();
   if (list.length) nav(list[0].k);
-  else toast(dir > 0 ? 'Não há mais momentos adiante.' : 'Não há momentos antes deste lance.');
+  else toast(dir > 0 ? t().review.noMoreAfter : t().review.noMoreBefore);
 }
 
 /* ---------- "tentar de novo" ---------- */
@@ -105,13 +107,16 @@ export function drawRetry() {
   show({ ...r.view, badge: null, arrows: r.arrows, marks: [] });
   emit();
 }
-const RETRY_FACES: Record<string, string> = { 'Tentar de novo': '💪', 'Analisando…': '🧐', 'Muito bem!': '🥳', 'Ainda não': '😅', 'Solução': '💡' };
-function setRetryCard(title: string, text: string, actions: CardAction[], kind: CardKind = 'info') {
-  S.card = { kind, face: RETRY_FACES[title], title, text, actions };
+type RetryStep = 'title' | 'analysing' | 'done' | 'fail' | 'solution';
+const RETRY_FACES: Record<RetryStep, string> = { title: '💪', analysing: '🧐', done: '🥳', fail: '😅', solution: '💡' };
+function setRetryCard(step: RetryStep, text: Text, actions: CardAction[], kind: CardKind = 'info') {
+  S.card = { kind, face: RETRY_FACES[step], title: loc(() => t().retry[step]), text, actions };
   emit();
 }
-const BACK: CardAction = { act: () => retryExit(), label: 'Voltar à revisão', primary: true };
-const RETRY_ACTIONS: CardAction[] = [{ act: showSolution, label: 'Mostrar solução' }, { act: () => retryExit(), label: 'Sair' }];
+const back = (): CardAction => ({ act: () => retryExit(), label: loc(() => t().retry.back), primary: true });
+const retryActions = (): CardAction[] => [
+  { act: showSolution, label: loc(() => t().retry.show) }, { act: () => retryExit(), label: loc(() => t().retry.leave) },
+];
 
 export function retry(n: number) {
   const before = S.an[n - 1], c = S.cls[n];
@@ -122,7 +127,8 @@ export function retry(n: number) {
               busy: false, done: false, view: viewOf(p0, 0), arrows: [], w: createWorker() };
   S.arrowsExtra = []; S.hintMark = null;
   resetBoard(); setController(retryCtrl); drawRetry();
-  setRetryCard('Tentar de novo', 'Você jogou ' + S.plies[n - 1].san + ' (' + CLS[c.cls].label.toLowerCase() + '). Encontre um lance melhor.', RETRY_ACTIONS);
+  const ply = S.plies[n - 1], who = whoOf(ply.color);
+  setRetryCard('title', loc(() => t().retry.prompt(who, ply.san, t().cls[c.cls])), retryActions());
   refresh();
 }
 function retryMove(m: number) {
@@ -131,24 +137,25 @@ function retryMove(m: number) {
   const us = r.pos.turn, san = r.pos.san(m);
   animate(m, us); r.pos.make(m); r.view = viewOf(r.pos, m); r.arrows = []; drawRetry();
   sfx('move');
-  if (m === r.bestMove) { retryDone(san, 'É o melhor lance da posição.'); return; }
-  setRetryCard('Analisando…', 'Conferindo ' + san + '…', []);
+  if (m === r.bestMove) { retryDone(san, () => t().retry.isBest); return; }
+  setRetryCard('analysing', loc(() => t().retry.checking(san)), []);
   const moves = S.plies.slice(0, r.n - 1).map((p) => p.m).concat([m]);
   r.w.run({ type: 'analyze', startFen: S.startFen, moves, depth: r.depth, timeMs: 1600 }).promise.then((res) => {
     if (S.retry !== r) return;
     const J = Chess.Judge;
     const loss = res ? Math.max(0, (J.winPct(r.bestScore) - J.winPct(-res.score)) / 100) : 1;
-    if (res && loss <= 0.05) retryDone(san, 'Não é o primeiro da lista do motor, mas também funciona bem.');
+    if (res && loss <= 0.05) retryDone(san, () => t().retry.alsoWorks);
     else retryFail(san, res);
   });
 }
-function retryDone(san: string, why: string) {
+function retryDone(san: string, why: () => string) {
   const r = S.retry!; r.done = true; r.busy = false; sfx('good');
-  setRetryCard('Muito bem!', san + ' resolve o problema. ' + why, [BACK], 'verdict');
+  setRetryCard('done', loc(() => t().retry.solves(san, why())), [back()], 'verdict');
 }
 function retryFail(san: string, res: ChessNS.Result | null) {
   const r = S.retry!; sfx('bad');
-  setRetryCard('Ainda não', san + ' não resolve' + (res && res.score > Chess.MATE - 200 ? ': permite mate.' : '.') + ' Voltando a posição, tente outro lance.', RETRY_ACTIONS, 'mistake');
+  const allowsMate = !!res && res.score > Chess.MATE - 200;
+  setRetryCard('fail', loc(() => t().retry.failed(san, allowsMate)), retryActions(), 'mistake');
   setTimeout(() => {
     if (S.retry !== r) return;
     r.pos = Chess.Position.fromFen(r.base); r.view = viewOf(r.pos, 0); r.busy = false;
@@ -165,5 +172,5 @@ function showSolution() {
   const r = S.retry; if (!r) return;
   const f = Chess.Explain.moveFacts(Chess.Position.fromFen(r.base), r.bestMove);
   r.arrows = [{ from: f.from, to: f.to, kind: 'best' }]; drawRetry();
-  setRetryCard('Solução', 'O melhor lance era ' + f.san + '.', [BACK]);
+  setRetryCard('solution', loc(() => t().retry.bestWas(f.san)), [back()]);
 }

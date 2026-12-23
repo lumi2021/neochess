@@ -1,8 +1,8 @@
 /* Aberturas: nomes (para a interface e para marcar lances "teóricos") e um pequeno
    repertório para o computador jogar as primeiras jogadas.
    As aberturas ficam em book.json, em árvore:
-     "lances em SAN": { "name": "...", "variants": { "lances seguintes": { ... } } }
-   Em "name", "*" é o nome do nó pai. Qualquer prefixo de um caminho conta como teoria. Com "theory": false, o nó (e os filhos) só dá nome:
+     "lances em SAN": { "name": "português", "en": "inglês", "variants": { "lances seguintes": { ... } } }
+   Em "name" e "en", "*" é o nome do nó pai. Qualquer prefixo de um caminho conta como teoria. Com "theory": false, o nó (e os filhos) só dá nome:
    os lances não ganham o selo "Teórico". */
 import tree from './book.json' with { type: 'json' };
 
@@ -13,19 +13,20 @@ var C = root.Chess;
 function strip(s) { return s.replace(/[+#]/g, ''); }
 function stripAll(a) { return a.map(strip); }
 
-/* achata a árvore em uma lista de { seq, name } */
+/* achata a árvore em uma lista de { seq, name: { pt, en } } */
 var LINES = [];
-(function walk(nodes, seq, parentName, parentTheory) {
+(function walk(nodes, seq, parent, parentTheory) {
   Object.keys(nodes).forEach(function (moves) {
-    var node = nodes[moves], full = seq.concat(stripAll(moves.split(' '))), name = node.name.replace('*', parentName);
+    var node = nodes[moves], full = seq.concat(stripAll(moves.split(' ')));
+    var name = { pt: node.name.replace('*', parent.pt), en: node.en.replace('*', parent.en) };
     var theory = parentTheory && node.theory !== false;
     LINES.push({ seq: full, name: name, theory: theory });
     if (node.variants) walk(node.variants, full, name, theory);
   });
-})(tree, [], '', true);
+})(tree, [], { pt: '', en: '' }, true);
 
-/* nome da abertura mais específica que já foi jogada, ou null */
-function name(sans) {
+/* nome (no idioma "lang") da abertura mais específica que já foi jogada, ou null */
+function name(sans, lang) {
   sans = stripAll(sans);
   var best = null, bl = 0;
   LINES.forEach(function (l) {
@@ -33,7 +34,7 @@ function name(sans) {
     for (var i = 0; i < l.seq.length; i++) if (sans[i] !== l.seq[i]) return;
     best = l.name; bl = l.seq.length;
   });
-  return best;
+  return best && best[lang || 'pt'];
 }
 
 /* a sequência inteira (começando da posição inicial) ainda é teoria conhecida? */
