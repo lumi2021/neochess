@@ -5,6 +5,7 @@ import { storage } from './config';
 import data from './puzzles.json';
 import { openRead, readDrawing, stopRead } from './read';
 import { sfx } from './sound';
+import { dropTrain } from './train';
 import { S } from './state';
 import { emit } from './store';
 import type { Arrow, Controller, Mark, PuzzleKind, PuzzleState } from './types';
@@ -73,7 +74,7 @@ export function openPuzzle(kind: PuzzleKind, index?: number) {
 
 /* monta o estado comum e toma conta do tabuleiro */
 export function enterPuzzle(init: Pick<PuzzleState, 'kind' | 'pos'> & Partial<PuzzleState>) {
-  serial++; stopRead();
+  serial++; stopRead(); dropTrain(true);
   if (wasFlipped.v === null) wasFlipped.v = S.flipped;
   S.puzzle = {
     index: 0, side: init.pos.turn, items: null, marks: [], from: -1, line: [], mateIn: 0, step: 0,
@@ -121,6 +122,7 @@ const sanMove = (p: PuzzleState, san: string) => p.pos.legalMoves().find((m) => 
 /* o lance resolve o passo atual? */
 function isRight(p: PuzzleState, m: number) {
   if (p.kind === 'mate') return Chess.Puzzle.mateMoves(p.pos, p.mateIn - p.step).includes(m);
+  if (p.kind === 'fork') return !!Chess.Puzzle.forkLine(p.pos, m);   // qualquer garfo que se consuma vale
   return p.pos.san(m) === p.line[0];
 }
 
@@ -131,19 +133,28 @@ function forkArrows(p: PuzzleState, m: number): Arrow[] {
   return Chess.Puzzle.forkTargets(p.pos, m).map((to) => ({ from, to, kind: 'threat' as const }));
 }
 
+/* a continuação do garfo que foi jogado (pode não ser o do banco) */
+function forkSans(p: PuzzleState, m: number) {
+  const line = Chess.Puzzle.forkLine(p.pos, m);
+  if (!line) return p.line;
+  const pos = Chess.Position.fromFen(p.pos.toFen());
+  return line.map((x) => { const san = pos.san(x); pos.make(x); return san; });
+}
+
 /* depois do acerto, mostra como a linha continua; "wait" dá tempo de ver as setas do garfo */
-function showRest(p: PuzzleState, i: number, wait = 800) {
+function showRest(p: PuzzleState, i: number, wait = p.kind === 'fork' ? FORK_STEP : 800) {
   const m = i < p.line.length ? sanMove(p, p.line[i]) : 0;
   if (!m) return;
   later(wait, () => { p.badge = null; play(p, m); showRest(p, i + 1); });
 }
 
-const FORK_PAUSE = 1800;
+const FORK_PAUSE = 700, FORK_STEP = 350;   // ms: setas na tela, e entre os lances seguintes
 
 function tryMove(m: number) {
   const p = S.puzzle!;
   clearSelection(true);
   const right = isRight(p, m), san = p.pos.san(m), fork = right ? forkArrows(p, m) : [];
+  if (right && p.kind === 'fork') p.line = forkSans(p, m);
   play(p, m);
   p.arrows = fork;
   if (!right) {

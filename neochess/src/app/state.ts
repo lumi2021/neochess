@@ -1,7 +1,7 @@
 /* Estado da partida e da interface. */
 import type { Text } from '../i18n';
 import { storage, TCS } from './config';
-import type { Analysis, Arrow, Card, FeedItem, MoveClass, Ply, PuzzleState, Retry, ReviewState, Tab, View } from './types';
+import type { Analysis, Arrow, Card, FeedItem, MoveClass, Ply, PuzzleState, TrainState, Retry, ReviewState, Tab, View } from './types';
 
 export const idleReview = (): ReviewState => ({ state: 'idle', done: 0, total: 0, summary: null });
 
@@ -30,6 +30,7 @@ export const S = {
   momentFilter: 'all' as 'all' | 'good' | 'bad',
   retry: null as Retry | null,
   puzzle: null as PuzzleState | null,
+  train: null as TrainState | null,
   arrowsExtra: [] as Arrow[],
   confirm: null as null | 'resign' | 'draw',
   tab: 'moves' as Tab,

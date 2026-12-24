@@ -4,6 +4,7 @@ import type { ClsName } from '../app/types';
 import { t } from '../i18n';
 
 const IC = {
+  board: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 12h16M12 4v16" /></>,
   plus: <path d="M12 5v14M5 12h14" />,
   flip: <path d="M7 4v16M3.5 7.5L7 4l3.5 3.5M17 20V4M13.5 16.5L17 20l3.5-3.5" />,
   vol: <><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z" /><path d="M15.5 9a4.2 4.2 0 010 6M18.3 6.5a8 8 0 010 11" /></>,

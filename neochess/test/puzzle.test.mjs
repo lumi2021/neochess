@@ -58,6 +58,22 @@ test('correção e pontuação', () => {
   assert.equal(Z.score(0, 0, 4, 5).score, 0);
 });
 
+test('garfo só vale se se consumar contra qualquer resposta', () => {
+  const find = (pos, san) => pos.legalMoves().find((m) => pos.san(m) === san);
+  const royal = at('r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1');
+  assert.equal(Z.forkLine(royal, find(royal, 'Nc7+')).length, 3);
+  /* a dama preta defende d7 e captura a dama que "garfa": não há garfo */
+  const fake = at('4r3/2q3k1/1p2P1P1/2P2Q2/8/1B2K3/P7/R7 w - - 1 49');
+  assert.equal(Z.forkLine(fake, find(fake, 'Qf7+')), null);
+});
+test('todo garfo do banco termina com a peça do garfo capturando um alvo', () => {
+  for (const p of BANK.fork) {
+    const pos = at(p.fen), m = pos.legalMoves().find((x) => pos.san(x) === p.line[0]);
+    const line = Z.forkLine(pos, m);
+    assert.ok(line, p.fen);
+    assert.equal(line[2] & 63, (m >> 6) & 63, p.fen);
+  }
+});
 test('mate em 1 e em 2', () => {
   assert.equal(Z.mateMoves(at('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1'), 1).length, 1);
   const two = at('2r3k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1');

@@ -150,7 +150,7 @@ function Promotion() {
 }
 
 function Result() {
-  const r = S.puzzle ? null : S.result;
+  const r = S.puzzle || S.train ? null : S.result;
   return (
     <div className="result" hidden={!r}>
       <div className="result-card" role="dialog" aria-labelledby="resTitle">

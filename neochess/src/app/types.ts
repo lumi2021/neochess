@@ -51,7 +51,7 @@ export interface Controller {
   onMove(m: number): void;
 }
 export interface TimeControl { label: string | null; base: number; inc: number }
-export type Tab = 'moves' | 'coach' | 'review' | 'puzzle' | 'new' | 'info';
+export type Tab = 'moves' | 'coach' | 'review' | 'puzzle' | 'opening' | 'new' | 'info';
 export type PuzzleKind = 'read' | 'mate' | 'capture' | 'fork' | 'brilliant';
 export interface ReadResult {
   accuracy: number; score: number; seconds: number; par: number;
@@ -63,6 +63,14 @@ export interface ReadState {   // partida entre bots do puzzle de leitura
   rounds: number; total: number;
   result: ReadResult | null;
   focus: ChessNS.RelType | null;   // depois de corrigir: mostra só um tipo
+}
+export interface TrainState {   // treino de aberturas
+  id: string; side: number; mode: 'learn' | 'practice';
+  pos: ChessNS.Position; sans: string[]; last: number;
+  target: string[];             // linha sendo treinada
+  done: boolean; busy: boolean;
+  help: number;                 // 0 nada, 1 mostra a peça, 2 mostra o lance
+  mistakes: number; message: Text | null;
 }
 export interface PuzzleState {
   read: ReadState | null;

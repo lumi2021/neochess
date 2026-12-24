@@ -61,7 +61,7 @@ function tactics(pos, fen) {
   }
   if (pos.inCheck()) return;
   const wins = E.winningCaptures(pos, 200);
-  const forks = need('fork') ? legal.filter((m) => !((m >> 16) & C.CAP) && Z.forkTargets(pos, m).length >= 2 && !E.sacrifice(pos, m)) : [];
+  const forks = need('fork') ? legal.filter((m) => Z.forkLine(pos, m)) : [];
   if (!(need('capture') && wins.length === 1) && !forks.length) return;
   const a = analyze(fen);
   if (!a.best || gap(a) < 100 || Math.abs(a.score) > C.MATE - 200) return;
@@ -69,9 +69,7 @@ function tactics(pos, fen) {
   if (wins.length === 1 && a.best === wins[0].move && a.score - base >= 150) {
     add('capture', fen, { line: sanLine(pos, a.pv.slice(0, 1)) });
   } else if (forks.includes(a.best) && a.score - base >= 200) {
-    /* o garfo precisa render material na própria linha: lance, resposta, captura */
-    const line = a.pv.slice(0, 3);
-    if (line.length === 3 && (line[2] >> 16) & C.CAP) add('fork', fen, { line: sanLine(pos, line) });
+    add('fork', fen, { line: sanLine(pos, Z.forkLine(pos, a.best)) });
   }
 }
 

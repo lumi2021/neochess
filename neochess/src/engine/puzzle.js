@@ -210,5 +210,49 @@ function forkTargets(pos, m) {
   return out;
 }
 
-C.Puzzle = { pins: pins, checkers: checkers, reading: reading, grade: grade, score: score, mateMoves: mateMoves, bestDefense: bestDefense, forkTargets: forkTargets };
+/* garfo de verdade: a peça não pode ser capturada com lucro e, qualquer que seja a resposta, ela ainda
+   captura um dos alvos saindo no lucro; se a resposta for capturá-la, quem captura tem que perder material.
+   Devolve a continuação [garfo, melhor defesa, captura], ou null se o garfo não se consuma. */
+var FORK_GAIN = 150;
+function forkLine(pos, m) {
+  if ((m >> 16) & C.CAP) return null;
+  var to = (m >> 6) & 63, targets = forkTargets(pos, m), line = null, worst = Infinity, ok;
+  if (targets.length < 2) return null;
+  pos.make(m);
+  ok = !E.winningCaptures(pos, 1).some(function (c) { return c.to === to; });
+  var replies = ok ? pos.legalMoves() : [];
+  for (var i = 0; ok && i < replies.length; i++) {
+    var r = replies[i], rTo = (r >> 6) & 63;
+    if (rTo === to) {   // capturou a peça do garfo: tem que sair perdendo na troca, não só empatar
+      var forker = VALUE[pos.board[to] & 7], back = -Infinity;
+      pos.make(r);
+      pos.legalMoves().forEach(function (x) {
+        if (((x >> 6) & 63) === to && ((x >> 16) & C.CAP)) back = Math.max(back, E.captureGain(pos, x) - forker);
+      });
+      pos.unmake();
+      if (back < FORK_GAIN) ok = false;
+      continue;
+    }
+    var lost = VALUE[pos.board[rTo] & 7] || 0;   // o que a resposta levou em troca
+    pos.make(r);
+    var best = 0, gain = -Infinity;
+    pos.legalMoves().forEach(function (x) {
+      var t = (x >> 6) & 63;
+      if ((x & 63) !== to || targets.indexOf(t) < 0 || !((x >> 16) & C.CAP)) return;
+      var g = E.captureGain(pos, x) - lost;
+      if (g <= gain) return;
+      pos.make(x);
+      var mated = mateMoves(pos, 1).length > 0;   // capturar e levar mate não vale
+      pos.unmake();
+      if (!mated) { gain = g; best = x; }
+    });
+    pos.unmake();
+    if (gain < FORK_GAIN) ok = false;
+    else if (gain < worst) { worst = gain; line = [m, r, best]; }
+  }
+  pos.unmake();
+  return ok ? line : null;
+}
+
+C.Puzzle = { forkLine: forkLine, pins: pins, checkers: checkers, reading: reading, grade: grade, score: score, mateMoves: mateMoves, bestDefense: bestDefense, forkTargets: forkTargets };
 })(typeof self !== 'undefined' ? self : globalThis);

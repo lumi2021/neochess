@@ -13,9 +13,9 @@ index.html  package.json  tsconfig.json  vite.config.ts
 src/
   main.tsx  App.tsx  chess.d.ts  load-engine.js
   app/         types store config state sound cls opening actions
-               engine-client board-model game live coach coach-text review puzzle read  (.ts)
+               engine-client board-model game live coach coach-text review puzzle read train router  (.ts)
   components/  Board Players EvalBar Panel MovesPane CoachPane CoachCard
-               ReviewPane NewGamePane OptionsPane controls icons pieces  (.tsx)
+               ReviewPane NewGamePane OptionsPane PuzzlePane ReadPane OpeningPane controls icons pieces  (.tsx)
   i18n/        index.ts  pt.ts  en.ts
   worker/      engine-worker.js  handler.js
   engine/      (os mesmos arquivos de antes)
@@ -50,6 +50,31 @@ ficam em `src/engine/puzzle.js` (`reading`, `grade`, `score`).
 
 **Encontrar o lance** (`src/app/puzzle.ts`): banco fixo em `src/app/puzzles.json`.
 Para gerar mais: `node scripts/make-puzzles.mjs 10 7` (minutos e semente); aumente `GOAL` no script.
+
+## Treino de aberturas
+Cada caminho completo do `book.json` é uma **linha**; treinar uma abertura inclui as linhas das variantes dela
+(`src/app/train.ts`). *Aprender* mostra o lance com uma seta; em *Praticar*, terminar sem erro nem dica marca a
+linha como dominada (guardado no navegador). Qualquer lance que leve a outra linha da mesma abertura é aceito.
+Abertura nova no `book.json` aparece no treino sozinha.
+
+## Endereços
+| URL | Página |
+| --- | --- |
+| `/` | partida |
+| `/puzzles`, `/puzzles/read`, `mate`, `capture`, `fork`, `brilliant` | puzzles |
+| `/openings`, `/openings/sicilian-defense` | treino de aberturas (nome em inglês) |
+
+Sem biblioteca de rotas: `src/app/router.ts`. `npm run dev` e `preview` já respondem `index.html` em qualquer endereço;
+outros servidores estáticos precisam ser configurados para isso (fallback de SPA).
+
+### GitHub Pages
+1. Envie o projeto para o repositório, com o `package.json` na raiz, no branch `main`.
+2. Em *Settings → Pages → Build and deployment*, escolha **Source: GitHub Actions**.
+3. Cada push roda `.github/workflows/deploy.yml`, que testa, compila com o caminho do repositório (`BASE_PATH`)
+   e copia `index.html` para `404.html`.
+
+O Pages não reescreve endereços: ao abrir ou recarregar `/puzzles/mate` ele entrega o `404.html`, que é o próprio app.
+A página funciona, mas a resposta HTTP é 404 (buscadores e prévias de link podem ignorá-la).
 
 ## Como o estado funciona
 O estado da partida (`app/state.ts`) é mutável, como a engine. Depois de alterar, chame `emit()`;

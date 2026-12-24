@@ -71,7 +71,7 @@ function finalize() {
   S.review = { state: 'done', done: S.review.total, total: S.review.total,
                summary: { acc: [avg(acc[0]), avg(acc[1])], counts, phases, moments: buildMoments(phases) } };
   pool = [];
-  if (!S.puzzle) S.tab = 'review';
+  if (!S.puzzle && !S.train) S.tab = 'review';
   S.card = null;   // o último recado do treinador é da partida, não da revisão
   refresh();
   sfx('good');

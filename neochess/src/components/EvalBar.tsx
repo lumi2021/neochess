@@ -7,7 +7,7 @@ import { useGame } from '../app/store';
 export function EvalBar() {
   useGame();
   const last = useRef(0);   // mantém o último valor enquanto a posição nova é analisada
-  const on = S.showEval && liveEnabled() && !S.puzzle;
+  const on = S.showEval && liveEnabled() && !S.puzzle && !S.train;
   const score = whiteScore(S.view) ?? last.current;
   last.current = score;
   const J = Chess.Judge;

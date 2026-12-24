@@ -19,7 +19,7 @@ function Clock({ color }: { color: number }) {
 
 export function Player({ position }: { position: 'top' | 'bottom' }) {
   useGame();
-  if (S.puzzle) return <div className="player" aria-hidden="true" />;
+  if (S.puzzle || S.train) return <div className="player" aria-hidden="true" />;
   const bottom = S.flipped ? 1 : 0, c = position === 'bottom' ? bottom : 1 - bottom, o = c ^ 1;
   const cnt = [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]], mat = [0, 0];
   S.views[S.view].board.forEach((p) => { if (p) { cnt[p >> 3][p & 7]++; mat[p >> 3] += VALUE[p & 7]; } });

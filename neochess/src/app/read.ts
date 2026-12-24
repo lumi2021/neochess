@@ -10,7 +10,7 @@ import { emit } from './store';
 import type { Arrow, Controller, Mark, PuzzleState, ReadResult, ReadState } from './types';
 
 export const TOOLS: ChessNS.RelType[] = ['check', 'active', 'passive', 'defense', 'pin', 'loose'];
-const MOVE_MS = 125, MAX_PLIES = 80;   // intervalo mínimo entre os lances dos bots
+const MOVE_MS = 250, MAX_PLIES = 80;   // intervalo mínimo entre os lances dos bots
 const BOT_LEVELS = [2, 2];   // brancas, pretas: rápidos, e erram o bastante para a posição ter o que ler
 
 let tool: ChessNS.RelType = 'active';   // continua o mesmo de uma posição para a outra

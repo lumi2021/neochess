@@ -7,6 +7,7 @@ import { createWorker, type EngineWorker } from './engine-client';
 import { focus, judge, liveEnabled, stopLive } from './live';
 import { parsePgn, type PgnGame } from './pgn';
 import { drawPuzzle, dropPuzzle } from './puzzle';
+import { drawTrain, dropTrain } from './train';
 import { isAnalyzed } from './report';
 import { cancelReview, drawRetry, startReview } from './review';
 import { sfx } from './sound';
@@ -36,6 +37,7 @@ export const gameController: Controller = {
 /* desenha a posição exibida: peças, último lance, selo, setas do treinador */
 export function refreshBoard() {
   if (S.puzzle) { drawPuzzle(); return; }
+  if (S.train) { drawTrain(); return; }
   if (S.retry) { drawRetry(); return; }
   const v = S.views[S.view]; if (!v) return;
   const c = S.cls[S.view];
@@ -49,7 +51,7 @@ function commitMove(m: number, byEngine: boolean) {
   const cap = (fl & Chess.EP) ? Chess.P | ((us ^ 1) << 3) : pos.board[to];
   const san = pos.san(m);
   replayId++; board.anim = 0;
-  if (!S.puzzle) animate(m, us);
+  if (!S.puzzle && !S.train) animate(m, us);
   pos.make(m); cache = null;
   const ply: Ply = { m, san, color: us, cap };
   S.plies.push(ply); S.views.push(makeView(m));
@@ -93,7 +95,7 @@ function requestEngine() {
     setTimeout(() => {
       if (id !== S.searchId || gid !== S.gameId || S.over) return;
       S.thinking = false;
-      if (S.puzzle) return;   // o computador espera você sair dos puzzles
+      if (S.puzzle || S.train) return;   // o computador espera você sair dos puzzles e do treino
       const legal = S.pos.legalMoves();
       let m = res?.move;
       if (!m || legal.indexOf(m) < 0) m = legal[0];
@@ -117,7 +119,7 @@ export function fmtClock(ms: number) {
 }
 setInterval(() => {
   const now = performance.now();
-  if (S.tc.base && !S.over && S.plies.length >= 1 && S.pos && !S.awaiting && !S.retry && !S.puzzle) {
+  if (S.tc.base && !S.over && S.plies.length >= 1 && S.pos && !S.awaiting && !S.retry && !S.puzzle && !S.train) {
     const side = S.pos.turn; S.clocks[side] -= now - S.lastTick; S.lastTick = now;
     if (S.clocks[side] <= 0) { S.clocks[side] = 0; clockStore.emit(); timeout(side); return; }
   } else S.lastTick = now;
@@ -152,7 +154,7 @@ function finish(winner: number, kind: string) {
 export function startGame(fen?: string, analysis = false): Text | null {
   let pos: ChessNS.Position;
   try { pos = Chess.Position.fromFen(fen || Chess.START_FEN); } catch (e) { return loc(() => errorText(e)); }
-  cancelEngine(); cancelReview(); coach.cancelPrompt(); dropPuzzle();
+  cancelEngine(); cancelReview(); coach.cancelPrompt(); dropPuzzle(); dropTrain();
   S.gameId++;
   S.pos = pos; S.startFen = pos.toFen(); S.startTurn = pos.turn; S.startFull = pos.full;
   S.plies = []; S.views = []; S.view = 0; S.over = null; cache = null;

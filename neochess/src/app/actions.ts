@@ -4,6 +4,7 @@ import * as coach from './coach';
 import { cfg, setCfg, storage } from './config';
 import { refresh, resumeGame } from './game';
 import { closePuzzle } from './puzzle';
+import { closeTrain } from './train';
 import { focus, stopLive } from './live';
 import { sfx } from './sound';
 import { S } from './state';
@@ -13,6 +14,7 @@ import type { Tab } from './types';
 export function setTab(tab: Tab) {
   S.tab = tab;
   if (tab !== 'puzzle') closePuzzle(resumeGame);
+  if (tab !== 'opening') closeTrain(resumeGame);
   emit();
 }
 export function openNewGame() { S.result = null; setTab('new'); }

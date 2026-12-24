@@ -51,7 +51,7 @@ declare const Chess: {
   VALUE: number[];
   sqName(s: number): string;
   Position: { fromFen(fen: string): ChessNS.Position };
-  Book: { name(sans: string[], lang?: 'pt' | 'en'): string | null; isBook(sans: string[]): boolean };
+  Book: { LINES: { seq: string[]; name: { pt: string; en: string }; theory: boolean }[]; name(sans: string[], lang?: 'pt' | 'en'): string | null; isBook(sans: string[]): boolean };
   Explain: {
     threatsAgainst(pos: ChessNS.Position, color: number): ChessNS.Capture[];
     moveFacts(pos: ChessNS.Position, m: number): ChessNS.MoveFacts;
@@ -71,6 +71,7 @@ declare const Chess: {
     grade(items: ChessNS.ReadItem[], marks: ChessNS.Rel[]): { right: ChessNS.ReadItem[]; wrong: ChessNS.Rel[]; missed: ChessNS.ReadItem[] };
     score(right: number, wrong: number, missed: number, seconds: number): { accuracy: number; par: number; score: number };
     forkTargets(pos: ChessNS.Position, m: number): number[];
+    forkLine(pos: ChessNS.Position, m: number): number[] | null;
     mateMoves(pos: ChessNS.Position, n: number): number[]; bestDefense(pos: ChessNS.Position, n: number): number;
   };
   Coach: {
