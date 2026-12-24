@@ -13,7 +13,11 @@ export type ClsName =
 export interface MoveClass extends Omit<ChessNS.Verdict, 'cls'> { cls: ClsName; n: number; best: number; sacrifice: number;
   flagged?: boolean;   // o treinador avisou sobre este lance (false = deixou passar)
 }
-export interface Arrow { from: number; to: number; kind: 'best' | 'hint' | 'threat' }
+export interface Arrow {
+  from: number; to: number; kind: 'best' | 'hint' | 'threat' | 'check' | 'active' | 'passive' | 'defense' | 'pin';
+  via?: number;                       // cravada: peça atravessada pela seta
+  state?: 'ok' | 'wrong' | 'miss';   // correção do puzzle de leitura
+}
 export interface Mark { sq: number; kind: string }
 export interface CardAction { act: () => void; label: Text; primary?: boolean }
 export type CardKind = 'info' | 'hint' | 'retry' | 'alert' | 'mistake' | 'verdict';
@@ -43,16 +47,30 @@ export interface Controller {
   turn(): number;
   legal(): number[];
   canPlay(): boolean;
-  onSquare?: (sq: number) => boolean;   // true = o toque já foi tratado
+  draw?: (from: number, to: number) => void;   // modo de marcação: arraste (ou toque) em vez de mover peças
   onMove(m: number): void;
 }
 export interface TimeControl { label: string | null; base: number; inc: number }
 export type Tab = 'moves' | 'coach' | 'review' | 'puzzle' | 'new' | 'info';
-export type PuzzleKind = 'hanging' | 'safe' | 'pinned' | 'mate' | 'capture' | 'fork' | 'brilliant';
+export type PuzzleKind = 'read' | 'mate' | 'capture' | 'fork' | 'brilliant';
+export interface ReadResult {
+  accuracy: number; score: number; seconds: number; par: number;
+  byType: Record<ChessNS.RelType, { right: number; total: number; wrong: number }>;
+}
+export interface ReadState {   // partida entre bots do puzzle de leitura
+  watching: boolean;           // true = bots jogando; false = pausado para resolver
+  moves: number[]; pauseAt: number; startedAt: number;
+  rounds: number; total: number;
+  result: ReadResult | null;
+  focus: ChessNS.RelType | null;   // depois de corrigir: mostra só um tipo
+}
 export interface PuzzleState {
+  read: ReadState | null;
+  arrows: Arrow[];             // setas do garfo, antes da captura
   kind: PuzzleKind; index: number; pos: ChessNS.Position; side: number;
-  answer: number[] | null;   // casas certas (puzzles de leitura)
-  marks: number[];
+  items: ChessNS.ReadItem[] | null;   // gabarito (puzzle de leitura)
+  marks: ChessNS.Rel[];
+  from: number;                        // origem escolhida no primeiro toque, ou -1
   line: string[]; mateIn: number; step: number;
   status: 'solving' | 'done'; message: Text | null; failed: boolean; busy: boolean;
   hint: number; last: number; badge: { sq: number; cls: ClsName } | null;

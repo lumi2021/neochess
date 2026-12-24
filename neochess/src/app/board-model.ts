@@ -18,6 +18,7 @@ export const board = {
   ctrl: null as Controller | null,
   sel: { sq: -1, targets: {} as Record<number, number>, hover: -1 },
   promo: null as null | { from: number; to: number },
+  draft: null as null | { from: number; to: number },   // seta sendo arrastada
   toast: { msg: '', show: false },
   anim: 0,   // duração (ms) de cada deslize durante um salto no histórico; 0 = a do CSS
 };
@@ -35,7 +36,7 @@ export function select(sq: number) {
 }
 export function setController(c: Controller) { board.ctrl = c; clearSelection(true); }
 /* limpa seleção e promoção, mas mantém as peças: assim o próximo show() pode deslizá-las */
-export function resetBoard() { board.promo = null; clearSelection(true); }
+export function resetBoard() { board.promo = null; board.draft = null; clearSelection(true); }
 /* partida nova: as peças aparecem já no lugar, sem deslizar */
 export function clearPieces() { board.pieces = []; }
 export function cancelPromo() { board.promo = null; clearSelection(); }

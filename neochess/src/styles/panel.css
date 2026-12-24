@@ -100,3 +100,11 @@ textarea { height: 96px; resize: vertical; }
 .pz-msg.ok { box-shadow: inset 3px 0 0 var(--accent); }
 .pz-bar { display: flex; gap: 8px; padding: 10px 14px; }
 .pz-bar .btn { flex: 1; }
+
+/* pontuação da leitura do tabuleiro */
+.pz-turn { margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.pz-turn i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #8d8576; background: #fff; }
+.pz-turn i.b { background: #231c14; }
+.pz-score { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 6px; background: var(--panel-lo); }
+.pz-score b { font-size: 34px; font-variant-numeric: tabular-nums; }
+.pz-score span { color: var(--ink-dim); font-weight: 700; font-variant-numeric: tabular-nums; }

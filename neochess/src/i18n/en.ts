@@ -177,12 +177,7 @@ export const en: Messages = {
     paused: 'Your game is paused while you solve puzzles.', reading: 'Read the board', tactics: 'Find the move',
     progress: (a, b) => a + ' of ' + b,
     kinds: {
-      hanging: { name: 'Pieces in danger', task: 'Mark your pieces (and pawns) that the opponent can capture at a profit.',
-                 why: 'In danger: if it were the opponent’s turn, they would capture it and come out ahead.' },
-      safe: { name: 'Safe pieces', task: 'Mark your safe pieces. Do not mark pawns or the king.',
-              why: 'Safe: the opponent wins no material by capturing this piece now.' },
-      pinned: { name: 'Pinned pieces', task: 'Mark your pinned pieces: behind them is the king or something more valuable.',
-                why: 'Pinned: if it leaves the line, the king is exposed (or you lose a more valuable piece).' },
+      read: { name: 'Read the board', task: 'Mark everything that is going on in the position, for both sides.', why: '' },
       mate: { name: 'Checkmate', task: 'Find the checkmate.', why: '' },
       capture: { name: 'Capture', task: 'Find the capture that wins material.', why: '' },
       fork: { name: 'Fork', task: 'Find the fork: one move that attacks two things at once.', why: '' },
@@ -190,18 +185,29 @@ export const en: Messages = {
     },
     mateIn: (n) => 'Give checkmate in ' + (n === 1 ? '1 move.' : n + ' moves.'),
     playing: (white) => 'You play ' + color(white),
-    marked: (n) => 'Tap the pieces to mark or unmark them. ' + n + ' marked.',
-    categories: 'Categories', check: 'Check', hint: 'Hint', reveal: 'Show solution', repeat: 'Repeat', skip: 'Skip', next: 'Next',
-    allRight: (why) => 'All correct! ' + why,
-    almost: (missed, wrong, why) => {
-      const parts = [];
-      if (missed.length) parts.push('you missed ' + missed.join(', '));
-      if (wrong.length) parts.push('you should not have marked ' + wrong.join(', '));
-      return 'Close: ' + parts.join(' and ') + '. Green = correct, yellow = missed, red = wrong. ' + why;
+    marked: (n) => n + (n === 1 ? ' mark.' : ' marks.'),
+    howTo: 'Pick a type to the left of the board. For arrows, drag (or tap) from the piece doing it to the piece on the receiving end. For a pin, go all the way to the final target, through the pinned piece. For "Undefended", tap the piece. Repeat to erase.',
+    palette: 'Mark type', clear: 'Clear',
+    tools: { check: 'Check', active: 'Active threat', passive: 'Passive threat', defense: 'Defence', pin: 'Pin', loose: 'Undefended' },
+    toolHints: {
+      check: 'Who is checking the king', active: 'A capture the side to move can make now, winning material',
+      passive: 'Any other possible capture, by either side', defense: 'A piece protecting another of the same colour',
+      pin: 'From the pinning piece, through the pinned one, to the target', loose: 'A piece nothing protects (kings do not count)',
     },
+    pieces: ['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'],
+    watching: 'The bots are playing. The game will stop at any moment: keep an eye on it.',
+    moveCount: (n) => 'Move ' + n,
+    toMove: (white) => (white ? 'White' : 'Black') + ' to move',
+    time: (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'),
+    points: 'points', accuracy: (pct) => pct + '% accuracy', took: (time, par) => 'in ' + time + ' (target ' + par + ')',
+    session: (rounds, total) => rounds + (rounds === 1 ? ' position · ' : ' positions · ') + total + ' points this session',
+    best: (n) => 'best: ' + n, type: 'Type', found: 'Found', extra: 'Wrong',
+    filter: 'Tap a type in the palette to see only its arrows. On the board: ✓ correct, ? missed, ✕ wrong.',
+    keepWatching: 'Resume the game',
+    categories: 'Categories', check: 'Check', hint: 'Hint', reveal: 'Show solution', repeat: 'Repeat', skip: 'Skip', next: 'Next',
     notIt: (san) => san + ' does not solve it. Try again.', goOn: (san) => san + ' is the way. Now finish the job.',
     mated: 'Checkmate!', solved: (san, rest) => 'Yes! ' + san + (rest ? '. The line goes ' + rest + '.' : '.'),
-    look: 'Look at the highlighted piece.', answer: (squares, why) => (squares ? 'Answer: ' + squares + '. ' : '') + why,
+    look: 'Look at the highlighted piece.',
     solution: (line) => 'The solution was ' + line + '.',
   },
   errors: {

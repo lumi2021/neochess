@@ -186,12 +186,7 @@ export const pt = {
     paused: 'A partida em andamento fica em pausa enquanto você resolve.', reading: 'Ler o tabuleiro', tactics: 'Encontrar o lance',
     progress: (a: number, b: number) => a + ' de ' + b,
     kinds: {
-      hanging: { name: 'Peças em perigo', task: 'Marque as suas peças (e peões) que o adversário pode capturar com vantagem.',
-                 why: 'Em perigo: se fosse a vez do adversário, ele capturaria e sairia ganhando material.' },
-      safe: { name: 'Peças seguras', task: 'Marque as suas peças seguras. Não marque peões nem o rei.',
-              why: 'Segura: o adversário não ganha material capturando essa peça agora.' },
-      pinned: { name: 'Peças cravadas', task: 'Marque as suas peças cravadas: atrás delas está o rei ou algo mais valioso.',
-                why: 'Cravada: se ela sair da linha, o rei fica exposto (ou você perde uma peça que vale mais).' },
+      read: { name: 'Ler o tabuleiro', task: 'Marque tudo o que está acontecendo na posição, para os dois lados.', why: '' },
       mate: { name: 'Xeque-mate', task: 'Encontre o xeque-mate.', why: '' },
       capture: { name: 'Captura', task: 'Encontre a captura que ganha material.', why: '' },
       fork: { name: 'Garfo', task: 'Encontre o garfo: um lance que ataca duas coisas ao mesmo tempo.', why: '' },
@@ -199,18 +194,29 @@ export const pt = {
     } as Record<PuzzleKind, { name: string; task: string; why: string }>,
     mateIn: (n: number) => 'Dê xeque-mate em ' + (n === 1 ? '1 lance.' : n + ' lances.'),
     playing: (white: boolean) => 'Você joga de ' + (white ? 'brancas' : 'pretas'),
-    marked: (n: number) => 'Toque nas peças para marcar ou desmarcar. ' + n + ' marcada' + (n === 1 ? '' : 's') + '.',
+    marked: (n: number) => n + (n === 1 ? ' marcação.' : ' marcações.'),
+    howTo: 'Escolha o tipo à esquerda do tabuleiro. Nas setas, arraste (ou toque) da peça que faz até a peça que sofre. Na cravada, vá até o alvo final, atravessando a peça cravada. Em "Sem defesa", toque na peça. Repita para apagar.',
+    palette: 'Tipo de marcação', clear: 'Limpar',
+    tools: { check: 'Xeque', active: 'Ameaça ativa', passive: 'Ameaça passiva', defense: 'Defesa', pin: 'Cravada', loose: 'Sem defesa' } as Record<ChessNS.RelType, string>,
+    toolHints: {
+      check: 'Quem está dando xeque no rei', active: 'Captura que o lado da vez faz agora ganhando material',
+      passive: 'Qualquer outra captura possível, dos dois lados', defense: 'Peça que protege outra da mesma cor',
+      pin: 'Da peça que crava, atravessando a cravada, até o alvo', loose: 'Peça que ninguém protege (o rei não conta)',
+    } as Record<ChessNS.RelType, string>,
+    pieces: ['', 'peão', 'cavalo', 'bispo', 'torre', 'dama', 'rei'],
+    watching: 'Os bots estão jogando. A partida vai parar a qualquer momento: fique de olho.',
+    moveCount: (n: number) => 'Lance ' + n,
+    toMove: (white: boolean) => (white ? 'Brancas' : 'Pretas') + ' jogam agora',
+    time: (s: number) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'),
+    points: 'pontos', accuracy: (pct: number) => pct + '% de acerto', took: (time: string, par: string) => 'em ' + time + ' (referência ' + par + ')',
+    session: (rounds: number, total: number) => rounds + (rounds === 1 ? ' posição · ' : ' posições · ') + total + ' pontos nesta sessão',
+    best: (n: number) => 'recorde: ' + n, type: 'Tipo', found: 'Acertos', extra: 'Erradas',
+    filter: 'Toque num tipo da paleta para ver só as setas dele. No tabuleiro: ✓ certa, ? faltou, ✕ errada.',
+    keepWatching: 'Continuar a partida',
     categories: 'Categorias', check: 'Conferir', hint: 'Dica', reveal: 'Ver solução', repeat: 'Repetir', skip: 'Pular', next: 'Próximo',
-    allRight: (why: string) => 'Acertou tudo! ' + why,
-    almost: (missed: string[], wrong: string[], why: string) => {
-      const parts = [];
-      if (missed.length) parts.push('faltou ' + missed.join(', '));
-      if (wrong.length) parts.push((wrong.length > 1 ? 'sobraram ' : 'sobrou ') + wrong.join(', '));
-      return 'Quase: ' + parts.join(' e ') + '. Verde = certa, amarelo = faltou, vermelho = não era. ' + why;
-    },
     notIt: (san: string) => san + ' não resolve. Tente outra vez.', goOn: (san: string) => san + ' é o caminho. Agora termine o serviço.',
     mated: 'Xeque-mate!', solved: (san: string, rest: string) => 'Isso! ' + san + (rest ? '. A sequência é ' + rest + '.' : '.'),
-    look: 'Olhe para a peça marcada.', answer: (squares: string, why: string) => (squares ? 'Resposta: ' + squares + '. ' : '') + why,
+    look: 'Olhe para a peça marcada.',
     solution: (line: string) => 'A solução era ' + line + '.',
   },
   errors: {

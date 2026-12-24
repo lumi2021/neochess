@@ -6,7 +6,7 @@ import '../src/load-engine.js';
 
 const C = globalThis.Chess, E = C.Explain, Z = C.Puzzle;
 const FILE = process.argv[4] || new URL('../src/app/puzzles.json', import.meta.url);
-const GOAL = { hanging: 40, safe: 40, pinned: 40, mate: 40, capture: 40, fork: 30, brilliant: 20 };
+const GOAL = { mate: 40, capture: 40, fork: 30, brilliant: 20 };
 const minutes = Number(process.argv[2] || 5);
 let seed = Number(process.argv[3] || 1);
 Math.random = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
@@ -29,15 +29,6 @@ function sanLine(pos, moves) {
   const out = [], p = C.Position.fromFen(pos.toFen());
   for (const m of moves) { if (!p.legalMoves().includes(m)) break; out.push(p.san(m)); p.make(m); }
   return out;
-}
-
-function reading(pos, fen) {
-  if (pos.inCheck()) return;
-  const danger = Z.inDanger(pos), pins = Z.pinned(pos), ok = Z.safe(pos);
-  if (danger.length >= 1 && danger.length <= 4 && Math.random() < 0.15) add('hanging', fen);
-  if (pins.length && Math.random() < 0.5) add('pinned', fen);
-  const pieces = ok.length + danger.filter((s) => (pos.board[s] & 7) !== C.P).length;
-  if (pieces >= 4 && ok.length >= 2 && ok.length < pieces && Math.random() < 0.9) add('safe', fen);
 }
 
 function tactics(pos, fen) {
@@ -108,7 +99,6 @@ while (Date.now() - t0 < minutes * 60000 && Object.keys(GOAL).some(need)) {
     pos.make(m); moves.push(m);
     if (moves.length < 8 || pos.status().over) continue;
     const fen = pos.toFen(), at = C.Position.fromFen(fen);
-    if (Math.random() < 0.6) reading(at, fen);
     tactics(at, fen);
   }
   games++; save();

@@ -21,6 +21,9 @@ declare namespace ChessNS {
     castle: boolean; san: string; check: boolean; mate: boolean; gain: number;
   }
   interface Capture { move: number; from: number; to: number; attacker: number; victim: number; gain: number }
+  type RelType = 'check' | 'active' | 'passive' | 'defense' | 'pin' | 'loose';
+  interface Rel { type: RelType; from: number; to: number }        // "loose": from === to
+  interface ReadItem extends Rel { via?: number }
   interface Line { move: number; score: number; depth: number }
   interface Info { id: number; type: 'info'; depth: number; score: number; pv: number[]; nodes: number; time: number }
   interface Result {
@@ -64,7 +67,10 @@ declare const Chess: {
   };
   Report: { phases(startFen: string, moves: number[], bookPlies: number): { middle: number | null; end: number | null } };
   Puzzle: {
-    inDanger(pos: ChessNS.Position): number[]; safe(pos: ChessNS.Position): number[]; pinned(pos: ChessNS.Position): number[];
+    reading(pos: ChessNS.Position): ChessNS.ReadItem[];
+    grade(items: ChessNS.ReadItem[], marks: ChessNS.Rel[]): { right: ChessNS.ReadItem[]; wrong: ChessNS.Rel[]; missed: ChessNS.ReadItem[] };
+    score(right: number, wrong: number, missed: number, seconds: number): { accuracy: number; par: number; score: number };
+    forkTargets(pos: ChessNS.Position, m: number): number[];
     mateMoves(pos: ChessNS.Position, n: number): number[]; bestDefense(pos: ChessNS.Position, n: number): number;
   };
   Coach: {

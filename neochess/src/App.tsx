@@ -10,7 +10,9 @@ import { useGame } from './app/store';
 import { Board } from './components/Board';
 import { EvalBar } from './components/EvalBar';
 import { Icon } from './components/icons';
+import { Palette } from './components/Palette';
 import { Panel } from './components/Panel';
+import { setTool, TOOLS } from './app/read';
 import { Piece, PieceDefs } from './components/pieces';
 import { Player } from './components/Players';
 
@@ -21,6 +23,7 @@ function useShortcuts() {
       if (tag === 'input' || tag === 'textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
       if (S.puzzle) {   // no puzzle, o histórico e a dica da partida ficam desligados
         if (e.key === 'Escape') { if (board.promo) cancelPromo(); else clearSelection(); }
+        if (S.puzzle.read && TOOLS[+e.key - 1]) setTool(TOOLS[+e.key - 1]);
         return;
       }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { nav(S.view - 1); e.preventDefault(); }
@@ -60,10 +63,10 @@ export function App() {
         <Rail />
         <main className="stage">
           <section className="board-col" aria-label={t().app.board}>
-            <div className="board-stack">
+            <div className={'board-stack' + (S.puzzle?.read ? ' marking' : '')}>
               <Player position="top" />
               <div className="board-row">
-                <EvalBar />
+                {S.puzzle?.read ? <Palette /> : <EvalBar />}
                 <Board />
               </div>
               <Player position="bottom" />

@@ -17,10 +17,14 @@
 .h.check { background: radial-gradient(circle, #ff2a1f 0%, #e11 28%, rgba(190, 0, 0, 0) 78%); }
 .h.hover { box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .55); }
 .h.hintfrom { background: rgba(74, 163, 223, .3); box-shadow: inset 0 0 0 4px rgba(74, 163, 223, .9); }
-.h.pz-pick { background: rgba(74, 163, 223, .35); box-shadow: inset 0 0 0 4px rgba(74, 163, 223, .95); }
-.h.pz-ok { background: rgba(105, 176, 40, .45); box-shadow: inset 0 0 0 4px #4f8a1c; }
-.h.pz-miss { background: rgba(255, 209, 102, .35); box-shadow: inset 0 0 0 4px #e0a100; }
-.h.pz-wrong { background: rgba(202, 52, 49, .45); box-shadow: inset 0 0 0 4px #a52a27; }
+.h.pz-from { background: rgba(74, 163, 223, .35); box-shadow: inset 0 0 0 4px rgba(74, 163, 223, .95); }
+.h.pz-loose { box-shadow: inset 0 0 0 4px #c2187a; background: repeating-linear-gradient(45deg, rgba(194, 24, 122, .34) 0 6px, transparent 6px 12px); }
+.h.pz-loose.ok, .h.pz-loose.miss, .h.pz-loose.wrong { box-shadow: inset 0 0 0 4px #3f7d12; }
+.h.pz-loose.miss { box-shadow: none; outline: 4px dashed #9a6a00; outline-offset: -4px; }
+.h.pz-loose.wrong { box-shadow: inset 0 0 0 4px #a52a27; }
+.h.pz-loose.ok::after, .h.pz-loose.miss::after, .h.pz-loose.wrong::after { content: "✓"; position: absolute; top: 3px; right: 3px; width: 30%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: #3f7d12; color: #fff; font: 800 clamp(9px, 1.6vmin, 13px)/1 var(--font); }
+.h.pz-loose.miss::after { content: "?"; background: #9a6a00; }
+.h.pz-loose.wrong::after { content: "✕"; background: #a52a27; }
 .h.dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(30, 20, 8, .26); }
 .h.ring { background: radial-gradient(circle, transparent 0 63%, rgba(30, 20, 8, .26) 64% 100%); }
 
@@ -30,6 +34,35 @@
 .ar.best { fill: rgba(129, 182, 76, .88); }
 .ar.hint { fill: rgba(74, 163, 223, .88); }
 .ar.threat { fill: rgba(224, 87, 77, .82); }
+/* leitura do tabuleiro: uma cor por tipo de seta; na correção, ✓, ✕ ou ? no meio */
+.ar.check { fill: rgba(214, 40, 57, .92); }
+.ar.active { fill: rgba(226, 98, 0, .92); }
+.ar.passive { fill: rgba(33, 110, 196, .8); }
+.ar.defense { fill: rgba(30, 132, 90, .82); }
+.ar.pin { fill: rgba(128, 62, 176, .9); }
+.ar-via { fill: none; stroke: #803eb0; stroke-width: .06; }
+g.miss > .ar { fill-opacity: .3; stroke: #1b140d; stroke-width: .025; stroke-dasharray: .09 .06; }
+g.wrong > .ar { fill-opacity: .4; }
+.ar-tag circle { stroke: #fff; stroke-width: .025; }
+.ar-tag circle.ok { fill: #3f7d12; } .ar-tag circle.wrong { fill: #a52a27; } .ar-tag circle.miss { fill: #9a6a00; }
+.ar-tag text { fill: #fff; font: 800 .17px var(--font); text-anchor: middle; dominant-baseline: central; }
+
+/* paleta à esquerda do tabuleiro */
+.board-stack.marking { --ev: 88px; }
+.palette { width: 80px; flex: none; display: flex; flex-direction: column; gap: 6px; align-self: flex-start; }
+.palette button:disabled { opacity: .45; }
+.palette button { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 2px; border-radius: 8px; background: var(--panel); font-size: 11px; font-weight: 800; line-height: 1.15; text-align: center; color: var(--ink-dim); border: 2px solid transparent; }
+.palette button[aria-pressed="true"] { border-color: var(--ink); background: var(--panel-hi); color: var(--ink); }
+.palette i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 16px; color: #fff; }
+.palette i.check { background: #d62839; } .palette i.active { background: #c25400; } .palette i.passive { background: #216ec4; }
+.palette i.defense { background: #1e845a; } .palette i.pin { background: #803eb0; } .palette i.loose { background: #c2187a; }
+@media (max-width: 960px) {
+  .board-stack.marking { --ev: 62px; }
+  .palette { width: 56px; }
+  .palette button { font-size: 9px; padding: 3px 1px; gap: 2px; }
+  .palette i { width: 20px; height: 20px; font-size: 12px; }
+  .palette { gap: 3px; }
+}
 
 /* peças */
 .piece { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; transition: transform var(--anim, .2s) ease-out; will-change: transform; }
